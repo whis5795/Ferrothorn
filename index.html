@@ -37,6 +37,7 @@ button,select,input{font:inherit}
 .hero{display:flex;flex-direction:column;gap:2vh;text-align:left}
 .logo{font-weight:800;font-size:clamp(34px,15vh,84px);line-height:.95;background:linear-gradient(180deg,#f4f7ff 0 45%,#8b97ad 55%,#ff9a3c);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 #0007)}
 .tag{opacity:.85;font-size:clamp(13px,4vh,20px)}
+.ver{display:inline-block;margin-top:4px;padding:1px 10px;border-radius:999px;background:#ffffff1f;border:1px solid #ffffff3a;font:700 clamp(11px,3vh,14px) "Baloo 2",sans-serif;letter-spacing:.5px;opacity:.9}
 .cute{display:flex;gap:1.4vw;font-size:clamp(22px,9vh,44px)}
 .cute span{animation:bob 2.4s ease-in-out infinite}.cute span:nth-child(2){animation-delay:.25s}.cute span:nth-child(3){animation-delay:.5s}.cute span:nth-child(4){animation-delay:.75s}.cute span:nth-child(5){animation-delay:1s}
 @keyframes bob{50%{transform:translateY(-8px)}}
@@ -107,6 +108,7 @@ button,select,input{font:inherit}
 #hdm{position:absolute;left:8px;top:8px;width:120px;height:120px;border-radius:10px;border:2px solid #ffffff66;background:#0008;z-index:4;display:none;touch-action:none}
 #hsm{position:fixed;inset:0;z-index:18;display:flex;align-items:center;justify-content:center;background:#000b;color:#fff}.hsl{display:flex;flex-direction:column;gap:6px;min-width:min(86vw,380px)}
 .svr{display:flex;align-items:center;gap:6px;background:#ffffff12;border-radius:14px;padding:6px 8px;text-align:left}.svi{flex:1;min-width:0;font-size:14px;line-height:1.1}.svi small{display:block;opacity:.75;font-size:11px;margin-top:2px}.svr .big{height:34px;padding:0 10px;font-size:13px;box-shadow:0 3px 0 #a85a12}.svr .big.alt{box-shadow:0 3px 0 #1a2338}
+#hsvb{background:#ffffff14;border:2px solid #5ad17a77;border-radius:12px;padding:7px 10px;font:700 13px "Baloo 2",sans-serif;line-height:1.35;text-align:center}#hsvb small{display:block;font-weight:500;opacity:.8}
 .wds{display:flex;gap:4px;flex-wrap:wrap}.card .wds button{width:auto;margin:0;padding:0 9px;height:28px;font-size:12px}.card .wds button.buy{background:#ffd166;color:#1b2a49}.wcs{display:flex;gap:8px;flex-wrap:wrap}.wcs label{display:flex;flex-direction:column;align-items:center;font-size:10px;gap:2px}.wcs input{width:38px;height:28px;border:0;padding:0;background:none}
 #enp{position:absolute;right:8px;top:8px;z-index:4;width:min(230px,46%);max-height:calc(100% - 16px);display:flex;flex-direction:column;background:#0d1117e6;border-radius:14px;color:#fff;font:800 13px "Baloo 2",sans-serif;overflow:hidden}#enp h4{margin:0;padding:5px 8px 5px 10px;font-size:13px;display:flex;align-items:center;gap:8px;background:#ffffff14}#enp h4 span:first-child{flex:1}#ent{color:#ffd166}#enx{border:0;background:#ffffff22;color:#fff;border-radius:8px;width:26px;height:24px;padding:0;font-weight:800}
 #enl{overflow-y:auto;touch-action:pan-y;padding:4px 6px;display:flex;flex-direction:column;gap:3px}.enr{display:flex;align-items:center;gap:6px;background:#ffffff0f;border-radius:10px;padding:2px 6px}.enr img{width:32px;height:32px;flex:none}.enr span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12px}.enr.bs{outline:2px solid #ffd166}.enr b{color:#ffd166}
@@ -118,7 +120,7 @@ button,select,input{font:inherit}
 </div>
 <div id="lob">
  <div class="tb"><button class="chip" id="coinb">🪙 <span id="coinv">0</span></button><button class="cartb" id="cartb" aria-label="Tienda"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="#1b1206" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l2.5 12h11L21 7H6"/><circle cx="9" cy="20" r="1.6" fill="#1b1206"/><circle cx="17" cy="20" r="1.6" fill="#1b1206"/></svg><em id="boxn" hidden>0</em></button><button class="fsb" id="fs2" aria-label="Pantalla completa"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button></div>
- <div class="hero"><div class="logo">FERROTHOR</div></div>
+ <div class="hero"><div class="logo">FERROTHOR</div><div class="ver">Versión 1.0</div></div>
  <div class="menu">
   <div class="pn" id="p0"><button class="big" id="bt">Jugar contra bot</button><button class="big alt" id="rnd">Partida aleatoria</button><button class="big alt" id="hdb">🌊 Modo Horda</button><div class="two"><button class="big alt" id="mk">Crear sala</button><button class="big alt" id="jn0">Unirse</button></div><button class="big alt" id="inst" hidden>Instalar app</button><details class="cfgd"><summary>Ajustes de partida</summary><div class="cfgi"><label class="nk">Tu nombre<input id="nick" maxlength="12" placeholder="Jugador" autocomplete="off"></label><div class="scr"><span id="scp"></span><select id="st_s" aria-label="Escenario"></select><button class="big alt" id="dice" aria-label="Escenario aleatorio">🎲</button></div><div class="opts"><label>Tiempo<select id="st_t"><option value="180">3 min</option><option value="300">5 min</option><option value="600">10 min</option><option value="0">Sin límite</option></select></label><label>Rondas<select id="st_r"><option value="5">5</option><option value="8" selected>8</option><option value="12">12</option><option value="20">20</option><option value="0">Infinito</option></select></label><label>Sin gravedad<select id="st_g"><option value="0">No</option><option value="1">Sí</option></select></label><label>Modo<select id="st_m"><option value="0">1c1</option><option value="1">2c2</option><option value="2">3c3</option></select></label></div></div></details></div>
   <div class="pn" id="p1" hidden><div class="lbl" id="lb">Código de tu sala</div><div id="code">····</div><div id="st1">Esperando al rival…</div><div id="rm"></div><div class="two"><button class="big alt" id="shf" hidden>Mezclar equipos</button><button class="big" id="go2" hidden>Empezar</button></div><button class="big alt" onclick="location.reload()">Cancelar</button></div>
@@ -134,7 +136,7 @@ button,select,input{font:inherit}
  <div class="logo" style="font-size:clamp(28px,11vh,60px)">HORDA</div>
  <div class="tag">Cooperativo hasta 6 · oleadas infinitas · defiende a tus 10 tiernos</div>
  <div class="pn" id="hp0"><button class="big" id="hsolo">Jugar solo</button><div class="two"><button class="big alt" id="hmk">Crear sala</button><button class="big alt" id="hjn0">Unirse</button></div><details class="cfgd" id="hsd"><summary id="hss">💾 Partidas guardadas</summary><div id="hsv" class="hsl"></div></details><div class="lbl" id="hbest"></div><button class="big alt" id="hbk">Volver</button></div>
- <div class="pn" id="hp1" hidden><div class="lbl">Código de la sala</div><div id="hcode">····</div><div id="hrm"></div><div class="lbl" id="hst1"></div><details class="cfgd" id="hld" hidden><summary id="hlds">💾 Cargar partida guardada</summary><div id="hlv" class="hsl"></div></details><button class="big" id="hgo" hidden>Empezar</button><button class="big alt" id="hcx">Cancelar</button></div>
+ <div class="pn" id="hp1" hidden><div class="lbl">Código de la sala</div><div id="hcode">····</div><div id="hrm"></div><div id="hsvb" hidden></div><div class="lbl" id="hst1"></div><details class="cfgd" id="hld" hidden><summary id="hlds">💾 Cargar partida guardada</summary><div id="hlv" class="hsl"></div></details><button class="big" id="hgo" hidden>Empezar</button><button class="big alt" id="hcx">Cancelar</button></div>
  <div class="pn" id="hp2" hidden><div class="lbl">Código de la sala</div><input id="hcd" maxlength="4" placeholder="····" autocomplete="off"><button class="big" id="hjn">Conectar</button><div class="lbl" id="hst2"></div><button class="big alt" id="hbk2">Volver</button></div>
 </div></div>
 <div id="toast"></div>
@@ -778,14 +780,14 @@ function abil(e,dt,A){if(e.arT>0&&(e.arT-=dt)<=0)e.ar=ET[e.t].ar||0;if(e.inv>0)e
  else if(k=="ghost"){e.inv=A.v;addFx("e",cx,cy,70,0,ec)}
  else if(k=="golem"){e.ar=0;e.arT=A.v;addFx("e",cx,cy,80,0,ec)}
  else if(k=="summon"){for(let q=0;q<A.v;q++)PQ.push([A.mn,cx,cy]);addFx("e",cx,cy,110,0,ec)}}
-let Hd=null,G,GL,GH,D,TS,TA,TC,HT,TN=new Set,TUR=new Set,MIN=new Set,dirty=new Set,E=[],PQ=[],EM=new Map,FXL=[],PT=new Map,tap=null,pin=null,keys={},hpeer=null,hg=[],hcn=null,hnames=[],hstarted=0,mm=null,mmc=null,mmo=null,mmx=null,mmi=null,mmT=0,mySR=0;
+let Hd=null,G,GL,GH,D,TS,TA,TC,HT,TH={},TQ={},SL={},TF={},TE={},TN=new Set,TUR=new Set,MIN=new Set,dirty=new Set,E=[],PQ=[],EM=new Map,FXL=[],PT=new Map,tap=null,pin=null,keys={},hpeer=null,hg=[],hcn=null,hnames=[],hstarted=0,mm=null,mmc=null,mmo=null,mmx=null,mmi=null,mmT=0,mySR=0;
 const nmy=()=>SV.nick||"Jugador",dpr=()=>devicePixelRatio||1,getRd=()=>Hd.host?Hd.rd.size:Hd.rdc;
 
 /* ---------- estado ---------- */
-function initG(host,sl,names){G=new Uint8Array(NC);GL=new Uint8Array(NC);GH=new Float32Array(NC);D=new Float32Array(NC).fill(1e9);TS={};TA={};TC={};HT={};TN.clear();TUR.clear();MIN.clear();REG.clear();dirty.clear();E=[];PQ=[];EM.clear();FXL=[];
+function initG(host,sl,names){G=new Uint8Array(NC);GL=new Uint8Array(NC);GH=new Float32Array(NC);D=new Float32Array(NC).fill(1e9);TS={};TA={};TC={};HT={};TH={};TQ={};SL={};TF={};TE={};TN.clear();TUR.clear();MIN.clear();REG.clear();dirty.clear();E=[];PQ=[];EM.clear();FXL=[];
  Hd={host,sl,names,np:names.length,w:0,ph:"prep",bt:0,wt:0,mt:100,inv:10,k:0,ne:0,rd:new Set,rdc:0,myRd:0,sq:[],sp:0,sd:20,sa:[],eid:1,fq:[],acc:0,fc:0,cc:0,lt:performance.now(),ft:0,gt:0,flt:0,fl:0,sel:null,tool:"hand",cat:"b",hv:-1,pl:{},pls:[],over:0,bk:"",cx:WW/2,cy:WW/2,z:.55,bx:WW/2,by:WW/2,R:1000,tx:""};
  Hd.pl[0]={x:WW/2,y:WW/2,r:1200}}
-function setC(i,c,l,hp,sk){const o=G[i];if(c==8&&o==8&&hp<GH[i]-.01)HT[i]=performance.now();G[i]=c;GL[i]=l;GH[i]=hp;if(c==8&&sk)TS[i]=sk;if(!c)delete TS[i];
+function setC(i,c,l,hp,sk){const o=G[i];if(c==8&&o==8&&hp<GH[i]-.01)HT[i]=performance.now();G[i]=c;GL[i]=l;GH[i]=hp;if(c==8&&sk)TS[i]=sk;if(!c)delete TS[i];if(c!=8){delete TH[i];delete TE[i]}
  if(c==8)TN.add(i);else TN.delete(i);if(ISTUR[c])TUR.add(i);else TUR.delete(i);if(MNR[c])MIN.add(i);else MIN.delete(i);if(KRG[c])REG.add(i);else REG.delete(i);
  if(Hd.host){if(ISTUR[c]&&TC[i]==null)TC[i]=.3;if(!c)delete TC[i];if(o!=c)Hd.fl=1;dirty.add(i)}}
 function addFx(k,px,py,a,b,c){FXL.push({k,x:px,y:py,a,b,c,t:0});if(k=="s"||k=="w"||k=="z")TA[c]=Math.atan2(b-py,a-px);if(Hd.host)Hd.fq.push([k,px|0,py|0,a|0,b|0,c|0])}
@@ -861,7 +863,7 @@ function startWave(){Hd.w++;setTimeout(unl,2600,Hd.w);Hd.ph="wave";Hd.wt=0;Hd.rd
  const na=Math.min(8,3+(w/3|0)),a0=Math.random()*6.283,ds=new Set,NM=["Este","Sureste","Sur","Suroeste","Oeste","Noroeste","Norte","Noreste"];Hd.sa=[];
  for(let j=0;j<na;j++){const a=a0+j*6.283/na+(Math.random()-.5)*.4;Hd.sa.push(a);ds.add(NM[Math.round(((a%6.283+6.283)%6.283)/.7854)%8])}
  tst("¡Oleada "+w+"! Atacan desde: "+[...ds].join(", "))}
-function endWave(){let r=0;for(const i of TN){r+=Math.ceil(10*GH[i]/100);GH[i]=Math.min(100,GH[i]+30);dirty.add(i)}Hd.mt+=r;Hd.ph="build";Hd.bt=35;Hd.rd.clear();Hd.myRd=0;SV.hb=Math.max(SV.hb||0,Hd.w);save();tst("Oleada "+Hd.w+" superada: +"+r+" materiales");if(Hd.slot)hsWrite(Hd.slot)}
+function endWave(){let r=0;for(const i of TN){r+=Math.ceil(10*GH[i]/100);GH[i]=Math.min(100,GH[i]+30);dirty.add(i)}Hd.mt+=r;Hd.ph="build";Hd.bt=90;Hd.rd.clear();Hd.myRd=0;SV.hb=Math.max(SV.hb||0,Hd.w);save();tst("Oleada "+Hd.w+" superada: +"+r+" materiales");if(Hd.slot)hsWrite(Hd.slot)}
 function tryGo(){if(Hd.ph=="prep"&&Hd.inv>0)return;if((Hd.ph=="prep"||Hd.ph=="build")&&Hd.rd.size>=Hd.np)startWave()}
 function chkOver(){if(Hd.over||Hd.w<1||TN.size)return;Hd.over=1;SV.hb=Math.max(SV.hb||0,Hd.w);save();const m={t:"hov",w:Hd.w,k:Hd.k};for(const c of hg)try{c.open&&c.send(m)}catch(e){}gameOver(m)}
 function gameOver(m){Hd.over=1;$("et").innerHTML="Los tiernos han caído<br><small style=\"font-size:.45em\">Llegaste a la oleada "+m.w+" · enemigos derrotados: "+m.k+"</small><div class=\"rw\">Mejor marca: oleada "+Math.max(SV.hb||0,m.w)+"</div>";$("end").style.display="flex"}
@@ -870,7 +872,7 @@ function step(dt){Hd.ft+=dt;if(Hd.ph!="prep")Hd.gt+=dt;if(Hd.fl&&Hd.ft-Hd.flt>.4
   while(Hd.sp<want&&E.length<900){for(let q=0;q<6&&!spawn(Hd.sq[Hd.sp]);q++);Hd.sp++}
   if(Hd.sp>=Hd.sq.length&&!E.length)endWave();else if(Hd.wt>120)startWave()}
  else if(Hd.ph=="build"){Hd.bt-=dt;if(Hd.bt<=0)startWave()}
- floors(dt);regen(dt);for(const e of E)stepE(e,dt);turrets(dt);mines();while(PQ.length){const q=PQ.pop();if(E.length<900)spawn(q[0],q[1],q[2])}E=E.filter(e=>!e.dead);Hd.ne=E.length}
+ twander();floors(dt);regen(dt);for(const e of E)stepE(e,dt);turrets(dt);mines();while(PQ.length){const q=PQ.pop();if(E.length<900)spawn(q[0],q[1],q[2])}E=E.filter(e=>!e.dead);Hd.ne=E.length}
 function occ(i){const px=(i%N+.5)*T,py=((i/N|0)+.5)*T;for(const e of E)if(!e.fly&&e.st!=1&&Math.abs(e.x-px)<T/2+e.r*.4&&Math.abs(e.y-py)<T/2+e.r*.4)return 1;return 0}
 function act(sl,q){if(Hd.over)return;const fail=m=>sl?sendTo(sl,{t:"ht",m}):toast(m),o=q.o,cs=Array.isArray(q.cs)?q.cs.slice(0,80).filter(i=>Number.isInteger(i)&&i>=0&&i<NC):[],i=q.i;
  if(o=="rd"){if(q.v)Hd.rd.add(sl);else Hd.rd.delete(sl);return tryGo()}
@@ -881,11 +883,11 @@ function act(sl,q){if(Hd.over)return;const fail=m=>sl?sendTo(sl,{t:"ht",m}):toas
  else if(o=="e"){for(const c of cs){const t=G[c];if(!t)continue;if(t==8){if(Hd.w==0){setC(c,0,0,0);Hd.inv++}continue}Hd.mt+=rf(t,GL[c]);setC(c,0,0,0)}}
  else if(o=="mv"){const j=q.j;if(!Number.isInteger(i)||!Number.isInteger(j)||i<0||j<0||i>=NC||j>=NC||i==j||!G[i]||G[j])return;const t=G[i];
    if(t==8&&Hd.ph=="wave")return fail("No puedes mover tiernos durante la oleada");if(SOL[t]&&occ(j))return fail("Hay enemigos en esa casilla");
-   const l=GL[i],hp=GH[i],sk=TS[i]||"";setC(j,t,l,hp,sk);setC(i,0,0,0)}
+   const l=GL[i],hp=GH[i],sk=TS[i]||"";setC(j,t,l,hp,sk);setC(i,0,0,0);if(t==8){slide(j,i);TF[j]=i}}
   else if(o=="u"){const t=G[i];if(!Number.isInteger(i)||!t||t==8||GL[i]>=3)return;const k=K[KC[t]],cost=k.c*GL[i];if(Hd.mt<cost)return fail("Materiales insuficientes");Hd.mt-=cost;const l=GL[i]+1;setC(i,t,l,GH[i]+mh(t,l)-mh(t,l-1))}
  else if(o=="r"){const t=G[i];if(!Number.isInteger(i)||!t||t==8)return;const mx=mh(t,GL[i]);if(GH[i]>=mx-.5)return;const cost=Math.max(1,Math.ceil((1-GH[i]/mx)*K[KC[t]].c*GL[i]*.6));if(Hd.mt<cost)return fail("Materiales insuficientes");Hd.mt-=cost;setC(i,t,GL[i],mx)}}
 const req=q=>Hd.host?act(0,q):hcn&&hcn.open&&hcn.send({t:"hq",q});
-function flush(){const u=[];for(const i of dirty)u.push([i,G[i],GL[i],Math.round(GH[i]*10)/10,TS[i]||0]);dirty.clear();
+function flush(){const u=[];for(const i of dirty)u.push([i,G[i],GL[i],Math.round(GH[i]*10)/10,TS[i]||0,TF[i]==null?-1:TF[i]]);dirty.clear();TF={};
  const base={w:Hd.w,ph:Hd.ph,bt:Math.ceil(Hd.bt),mt:Hd.mt,inv:Hd.inv,k:Hd.k,rd:Hd.rd.size,np:Hd.np,ne:Hd.ne,ec:eco()},pl=[];for(const s in Hd.pl)pl.push([+s,Hd.pl[s].x|0,Hd.pl[s].y|0]);
  for(const c of hg){if(!c.open)continue;try{if(u.length)c.send({t:"hd",u});const cm=Hd.pl[c.sl]||{x:WW/2,y:WW/2,r:1500},en=[];
   for(const e of E)if(Math.hypot(e.x-cm.x,e.y-cm.y)<cm.r+200)en.push(e.id,EK.indexOf(e.t),e.x|0,e.y|0,e.pc|0,(e.st==1?1:0)|(e.at?2:0)|(e.enr?4:0)|(e.fz>0?8:0)|(e.bn>0?16:0)|(e.ps>0?32:0)|(e.inv>0?64:0));
@@ -899,28 +901,28 @@ function applyS(m){Hd.w=m.w;Hd.ph=m.ph;Hd.bt=m.bt;Hd.mt=m.mt;Hd.inv=m.inv;Hd.k=m
 /* ---------- red ---------- */
 function hmsg(m,c){if(!m||typeof m!="object")return;switch(m.t){
  case"hhi":if(!hstarted){c.nm=String(m.n||"Jugador").slice(0,12);rosterOut()}break;
- case"hroom":hnames=m.n;mySR=m.y;hshow("hp1");$("hgo").hidden=true;renderRoom();hst("Esperando a que el anfitrión empiece…");break;
- case"hgo":begin(0,m.sl,m.n);break;
+ case"hroom":hnames=m.n;mySR=m.y;hsum=m.sv||null;hshow("hp1");$("hgo").hidden=true;renderRoom();hst(hsum?"Esperando a que el anfitrión empiece y cargue la ranura "+hsum.n+"…":"Esperando a que el anfitrión empiece…");break;
+ case"hgo":begin(0,m.sl,m.n);if(m.sv)toast("Partida guardada: ranura "+m.sv.n+" · oleada "+m.sv.w);break;
  case"hq":if(Hd&&Hd.host&&m.q)act(c.sl,m.q);break;
  case"hc":if(Hd&&Hd.host)Hd.pl[c.sl]={x:+m.x||0,y:+m.y||0,r:Math.min(4000,+m.r||1500)};break;
- case"hd":if(Hd&&!Hd.host)for(const[i,cc,l,hp,sk]of m.u)setC(i,cc,l,hp,sk||"");break;
+ case"hd":if(Hd&&!Hd.host)for(const[i,cc,l,hp,sk,fr]of m.u){setC(i,cc,l,hp,sk||"");if(fr>=0&&cc==8)slide(i,fr)}break;
  case"hs":if(Hd&&!Hd.host)applyS(m);break;
  case"ht":toast(m.m);break;
  case"hov":if(Hd&&!Hd.host)gameOver(m);break}}
 const hst=t=>$("hst1").textContent=$("hst2").textContent=t,hshow=id=>["hp0","hp1","hp2"].forEach(p=>$(p).hidden=p!=id);
-function renderRoom(){const L=[];for(let i=0;i<6;i++){const n=hnames[i];L.push(`<div class="slot${n==null?" free":""}${i==mySR?" me":""}"><i class="dot" style="background:${CS[i]}"></i><span>${n==null?"Libre":esc(n)}</span>${i==0?"<em>👑</em>":""}</div>`)}$("hrm").innerHTML=L.join("")}
-function rosterOut(){hnames=[nmy(),...hg.map(c=>c.nm||"Jugador")];mySR=0;renderRoom();hg.forEach((c,i)=>{try{c.open&&c.send({t:"hroom",n:hnames,y:i+1})}catch(e){}})}
+function renderRoom(){const L=[];for(let i=0;i<6;i++){const n=hnames[i];L.push(`<div class="slot${n==null?" free":""}${i==mySR?" me":""}"><i class="dot" style="background:${CS[i]}"></i><span>${n==null?"Libre":esc(n)}</span>${i==0?"<em>👑</em>":""}</div>`)}$("hrm").innerHTML=L.join("");hsumPaint()}
+function rosterOut(){hsum=hlSum();hnames=[nmy(),...hg.map(c=>c.nm||"Jugador")];mySR=0;renderRoom();hg.forEach((c,i)=>{try{c.open&&c.send({t:"hroom",n:hnames,y:i+1,sv:hsum})}catch(e){}})}
 $("hdb").onclick=()=>{$("hdl").hidden=false;hshow("hp0");$("hbest").textContent=SV.hb?"Mejor marca: oleada "+SV.hb:""};
 $("hbk").onclick=()=>{$("hdl").hidden=true};$("hcx").onclick=()=>location.reload();$("hjn0").onclick=()=>hshow("hp2");$("hbk2").onclick=()=>hshow("hp0");
 $("hsolo").onclick=()=>{hg=[];begin(1,0,[nmy()])};
-$("hmk").onclick=()=>{hshow("hp1");$("hgo").hidden=false;$("hld").hidden=false;hpend=0;hlPaint();hnames=[nmy()];mySR=0;renderRoom();hst("Comparte el código: pueden entrar hasta 5 jugadores más.");
+$("hmk").onclick=()=>{hshow("hp1");$("hgo").hidden=false;$("hld").hidden=false;hpend=hpre;hpre=0;hlPaint();$("hld").open=!!hpend;rosterOut();hst(hpend?"Comparte el código, espera a tus compañeros y pulsa Empezar: entonces se carga la partida guardada.":"Comparte el código: pueden entrar hasta 5 jugadores más.");
  const mk=()=>{const code=Array.from({length:4},()=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[rn(32)]).join("");let up=0;const P=hpeer=new Peer("ferrothor-h"+code),rc=d=>setTimeout(()=>{try{if(!P.destroyed&&P.disconnected)P.reconnect()}catch(e){}},d);P.on("open",()=>{up=1;$("hcode").textContent=code});
   P.on("disconnected",()=>{if(up)rc(500)});
   P.on("error",e=>{if(e.type=="unavailable-id"){if(up)rc(2000);else mk()}else{hst("Error de conexión: "+e.type);if(up&&e.type!="peer-unavailable")rc(2000)}});
   hpeer.on("connection",c=>{if(hstarted||hg.length>=5){c.close();return}hg.push(c);c.on("data",m=>hmsg(m,c));c.on("open",rosterOut);
    c.on("close",()=>{const i=hg.indexOf(c);if(i<0)return;hg.splice(i,1);if(!hstarted)rosterOut();else if(Hd){delete Hd.pl[c.sl];Hd.rd.delete(c.sl);Hd.np=Math.max(1,Hd.np-1);toast("Un jugador se desconectó");tryGo()}})})};mk()};
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&hpeer&&hpeer.disconnected&&!hpeer.destroyed)try{hpeer.reconnect()}catch(e){}});
-$("hgo").onclick=()=>{if(hstarted)return;hstarted=1;const names=[nmy(),...hg.map(c=>c.nm||"Jugador")];hg.forEach((c,i)=>{c.sl=i+1;try{c.send({t:"hgo",sl:i+1,n:names})}catch(e){}});begin(1,0,names);if(hpend){const q=hsRead(hpend);if(q&&Array.isArray(q.c))hsApply(q,hpend)}};
+$("hgo").onclick=()=>{if(hstarted)return;hstarted=1;const sv0=hlSum(),names=[nmy(),...hg.map(c=>c.nm||"Jugador")];hg.forEach((c,i)=>{c.sl=i+1;try{c.send({t:"hgo",sl:i+1,n:names,sv:sv0})}catch(e){}});begin(1,0,names);if(hpend){const q=hsRead(hpend);if(q&&Array.isArray(q.c))hsApply(q,hpend)}};
 $("hjn").onclick=()=>{const code=$("hcd").value.trim().toUpperCase();if(code.length<4)return hst("Escribe el código de 4 letras");hst("Conectando…");const gp=new Peer();
  gp.on("open",()=>{const c=gp.connect("ferrothor-h"+code,{reliable:true});hcn=c;c.on("data",m=>hmsg(m,c));c.on("open",()=>{c.send({t:"hhi",n:nmy()});hst("Conectado. Esperando al anfitrión…")});
   c.on("close",()=>{if(phase=="horde"){if(Hd&&!Hd.over)toast("El anfitrión se desconectó")}else hst("Sala llena o cerrada")})});
@@ -944,20 +946,23 @@ function hsWrite(n){if(!Hd)return 0;const c=[];for(let i=0;i<NC;i++)if(G[i])c.pu
  try{localStorage.setItem(HK(n),JSON.stringify({v:1,d:Date.now(),np:Hd.np,w:Hd.w,mt:Hd.mt,inv:Hd.inv,k:Hd.k,gt:Math.round(Hd.gt),cx:Math.round(Hd.cx),cy:Math.round(Hd.cy),z:Hd.z,c}));return 1}catch(e){return 0}}
 function hsSave(n){if(!Hd||!Hd.host)return toast("Solo el anfitrión puede guardar");if(Hd.over)return;if(Hd.ph=="wave")return toast("Guarda entre oleadas");
  if(Hd.w>0&&!TN.size)return;if(hsWrite(n)){Hd.slot=n;$("hsm").hidden=true;toast("Guardado en la ranura "+n+" (se actualiza solo al acabar cada oleada)")}else toast("No se pudo guardar: almacenamiento lleno")}
-function hsLoad(n){const s=hsRead(n);if(!s||!Array.isArray(s.c))return toast("Ranura vacía");hg=[];begin(1,0,[nmy()]);hsApply(s,n)}
+function hsLoad(n){const s=hsRead(n);if(!s||!Array.isArray(s.c))return toast("Ranura vacía");hpre=n;$("hmk").click()}
 function hsApply(s,n){
  for(let j=0;j+4<s.c.length;j+=5){const i=s.c[j],c=s.c[j+1];if(Number.isInteger(i)&&i>=0&&i<NC&&c>=1&&c<KC.length&&!G[i])setC(i,c,Math.max(1,Math.min(3,s.c[j+2]|0)),+s.c[j+3]||1,s.c[j+4]?String(s.c[j+4]):"")}
  Hd.w=Math.max(0,s.w|0);Hd.mt=Math.max(0,s.mt|0);Hd.inv=Math.max(0,Math.min(10,s.inv|0));Hd.k=s.k|0;Hd.gt=+s.gt||0;Hd.slot=n;
- if(Hd.w>0){Hd.ph="build";Hd.bt=60}if(Number.isFinite(s.cx)&&Number.isFinite(s.cy)){Hd.cx=s.cx;Hd.cy=s.cy}if(s.z>0)Hd.z=Math.max(.09,Math.min(1.8,s.z));
+ if(Hd.w>0){Hd.ph="build";Hd.bt=90}if(Number.isFinite(s.cx)&&Number.isFinite(s.cy)){Hd.cx=s.cx;Hd.cy=s.cy}if(s.z>0)Hd.z=Math.max(.09,Math.min(1.8,s.z));
  flow();Hd.fl=0;Hd.bk="";bar();toast("Ranura "+n+" cargada")}
 function hsRows(mode){let h="";for(let n=1;n<=3;n++){const s=hsRead(n);let d="";if(s)try{d=new Date(s.d).toLocaleDateString()}catch(e){}
  h+=`<div class="svr"><div class="svi"><b>Ranura ${n}</b><small>${s?"Oleada "+(s.w|0)+" · 🧱 "+(s.mt|0)+" · "+d:"Vacía"}</small></div>`;
  if(mode=="menu"){if(s)h+=`<button class="big" data-ld="${n}">Cargar</button>`}else h+=`<button class="big" data-sv="${n}">${s?"Sobrescribir":"Guardar"}</button>`;
  if(s)h+=`<button class="big alt" data-dl="${n}">${dq==n?"¿Seguro?":"🗑"}</button>`;h+="</div>"}return h}
 function hsPaint(){$("hsv").innerHTML=hsRows("menu");$("hsl").innerHTML=hsRows("game");$("hss").textContent="💾 Partidas guardadas ("+[1,2,3].filter(i=>hsRead(i)).length+"/3)"}
-let hpend=0;
+let hpend=0,hpre=0,hsum=null;
+function hlSum(){if(!hpend)return null;const q=hsRead(hpend);return q&&Array.isArray(q.c)?{n:hpend,w:q.w|0,mt:q.mt|0,np:q.np|0}:null}
+function hsumPaint(){const el=$("hsvb"),n=hnames.filter(v=>v!=null).length,q=hsum;el.hidden=false;
+ el.innerHTML="👥 "+n+"/6 jugadores<br>"+(q?"💾 Se cargará: Ranura "+q.n+" · Oleada "+q.w+" · 🧱 "+q.mt+(q.np>1?"<small>Guardada con "+q.np+" jugadores · ahora hay "+n+" en la sala</small>":""):"🆕 Partida nueva")}
 function hlPaint(){let h="";for(let n=1;n<=3;n++){const q=hsRead(n);h+=`<div class="svr"><div class="svi"><b>Ranura ${n}</b><small>${q?"Oleada "+(q.w|0)+" · 🧱 "+(q.mt|0)+(q.np>1?" · "+q.np+" jugadores":""):"Vacía"}</small></div>`+(q?`<button class="big${hpend==n?"":" alt"}" data-pk="${n}">${hpend==n?"✔ Elegida":"Elegir"}</button>`:"")+"</div>"}$("hlv").innerHTML=h;$("hlds").textContent=hpend?"💾 Se cargará la ranura "+hpend:"💾 Cargar partida guardada"}
-$("hlv").onclick=e=>{const b=e.target.closest("button");if(!b||!b.dataset.pk)return;const n=+b.dataset.pk;hpend=hpend==n?0:n;hlPaint()};
+$("hlv").onclick=e=>{const b=e.target.closest("button");if(!b||!b.dataset.pk)return;const n=+b.dataset.pk;hpend=hpend==n?0:n;hlPaint();rosterOut()};
 function hsClick(e){const b=e.target.closest("button");if(!b)return;const d=b.dataset;
  if(d.ld)return hsLoad(+d.ld);if(d.sv){dq=0;hsSave(+d.sv);return hsPaint()}
  if(d.dl){const n=+d.dl;if(dq==n){try{localStorage.removeItem(HK(n))}catch(x){}if(Hd&&Hd.slot==n)Hd.slot=0;dq=0;toast("Ranura "+n+" borrada")}else dq=n;hsPaint()}}
@@ -1037,21 +1042,25 @@ function drawCell(c,i,gx,gy,k,t){const ch=KC[c],kk=K[ch],px=gx*T,py=gy*T,l=GL[i]
  else if(kk.nw||kk.mn)drawNW(kk,i,px,py,t);else{x.save();x.translate(px+T/2,py+T/2);wdraw(x,ch,DD(ch),TA[i]||0,t,i);x.restore()}
  if(kk.sy){x.font="22px sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillStyle="#fff";x.fillText(kk.e,px+T/2,py+T/2+1)}if(l>1){x.fillStyle="#ffd166";for(let j=0;j<l;j++){x.beginPath();x.arc(px+T/2+(j-(l-1)/2)*8,py+T-6,2.6,0,7);x.fill()}}
  const hr=GH[i]/mh(c,l);if(hr<.995&&k*T>14&&ch!="n"){x.fillStyle="#0009";x.fillRect(px+6,py+3,T-12,5);x.fillStyle=hr>.5?"#5ad17a":hr>.25?"#ffd166":"#ff5a5f";x.fillRect(px+6,py+3,(T-12)*hr,5)}}
-/* tiernos inquietos: si hay casillas vacías en cualquiera de las 8 direcciones, pasean hacia ellas como intentando escapar (solo visual) */
-const TW={},TDIR=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
-function tfree(i,d){const gx=i%N+d[0],gy=(i/N|0)+d[1];if(gx<0||gy<0||gx>=N||gy>=N)return-1;const j=gy*N+gx;return G[j]?-1:j}
-function twalk(i,t){let w=TW[i];if(!w)w=TW[i]={x:0,y:0,d:null,j:-1,nx:t+Math.random()*2,lt:t,mv:0};
- const dt=Math.min(.1,Math.max(0,t-w.lt));w.lt=t;
- if(w.d&&tfree(i,w.d)!=w.j)w.d=null;
- if(t>=w.nx){const fr=TDIR.filter(d=>tfree(i,d)>=0);
-  if(!fr.length||(w.d&&Math.random()<.4))w.d=null;
-  else{w.d=fr[Math.random()*fr.length|0];w.j=tfree(i,w.d)}
-  w.nx=t+1+Math.random()*2.2}
- let tx=0,ty=0;if(w.d){const r=w.d[0]&&w.d[1]?.45:.62;tx=w.d[0]*r*T;ty=w.d[1]*r*T}
- const dx=tx-w.x,dy=ty-w.y,L=Math.hypot(dx,dy),sp=T*1.1*dt;w.mv=L>1?1:0;
- if(L<=sp){w.x=tx;w.y=ty}else{w.x+=dx/L*sp;w.y+=dy/L*sp}
- return w}
-function drawT(i,gx,gy,t,k){const tw=twalk(i,t),cx=(gx+.5)*T+tw.x,cy=(gy+.5)*T+tw.y,hr=Math.max(0,GH[i]/100),hu=performance.now()-(HT[i]||0)<400,sk=TSN[TS[i]],col=sk?sk[3]:"#ff7a8a",bob=tw.mv?-Math.abs(Math.sin(t*12+i))*4:Math.sin(t*3+i)*1.5;
+/* tiernos inquietos: se mueven de verdad (el host los mueve de casilla) y se deslizan con animación */
+const TDIR=[[1,0],[-1,0],[0,1],[0,-1],[1,1],[1,-1],[-1,1],[-1,-1]];
+function slide(j,i){SL[j]={x:((i%N)-(j%N))*T,y:((i/N|0)-(j/N|0))*T,t:performance.now()}}
+function moveT(i,j){const l=GL[i],hp=GH[i],sk=TS[i]||"",h=TH[i],q=TQ[i],ht=HT[i];setC(j,8,l,hp,sk);setC(i,0,0,0);TH[j]=h==null?i:h;TQ[j]=q;delete TQ[i];if(ht!=null)HT[j]=ht;slide(j,i);TF[j]=i}
+function twander(){const now=Hd.ft;for(const i of [...TN]){if(G[i]!=8)continue;
+ if(TQ[i]==null){TQ[i]=now+.33+Math.random()*.67;continue}
+ if(now<TQ[i]||i==Hd.sel)continue;
+ TQ[i]=now+.33+Math.random()*.67;
+ let ed=TE[i];if(!ed||Math.random()<.2)ed=TE[i]=TDIR[Math.random()*8|0];
+ const gx=i%N,gy=i/N|0,px=(gx+.5)*T,py=(gy+.5)*T,c=[];let near=null,nd=(T*7)**2;
+ for(const e of E){if(e.dead||e.fly)continue;const q=(e.x-px)**2+(e.y-py)**2;if(q<nd){nd=q;near=e}}
+ for(const d of TDIR){const dx=d[0],dy=d[1],x2=gx+dx,y2=gy+dy;if(x2<0||y2<0||x2>=N||y2>=N)continue;
+  const j=y2*N+x2;if(G[j]||occ(j))continue;if(dx&&dy&&(SOL[G[gy*N+x2]]||SOL[G[y2*N+gx]]))continue;
+  let sc=(dx*ed[0]+dy*ed[1])*.7+Math.random()*.5;
+  if(near){const dn=Math.hypot(near.x-(x2+.5)*T,near.y-(y2+.5)*T);sc+=(dn-Math.sqrt(nd))/T*2}
+  c.push([j,sc])}
+ if(!c.length){TE[i]=null;continue}c.sort((a,b)=>b[1]-a[1]);const j=c[0][0];TE[j]=TE[i];moveT(i,j)}}
+function drawT(i,gx,gy,t,k){let ox=0,oy=0,mv=0;const sl=SL[i];if(sl){const p=(performance.now()-sl.t)/300;if(p>=1)delete SL[i];else{const e=1-(1-p)*(1-p);ox=sl.x*(1-e);oy=sl.y*(1-e);mv=1}}
+ const cx=(gx+.5)*T+ox,cy=(gy+.5)*T+oy,hr=Math.max(0,GH[i]/100),hu=performance.now()-(HT[i]||0)<400,sk=TSN[TS[i]],col=sk?sk[3]:"#ff7a8a",bob=mv?-Math.abs(Math.sin(t*12+i))*4:Math.sin(t*3+i)*1.5;
  if(k*T<9){x.fillStyle=col;x.beginPath();x.arc(cx,cy,T*.4,0,7);x.fill();return}
  x.save();x.translate(cx+(hu?Math.sin(t*60)*2.5:0),cy+bob);x.scale(.95,.95);x.fillStyle=col;x.beginPath();x.arc(-11,-13,7,0,7);x.arc(11,-13,7,0,7);x.fill();x.beginPath();x.arc(0,0,17,0,7);x.fill();
  x.fillStyle="#fff";x.beginPath();x.arc(-6,-3,4.5,0,7);x.arc(6,-3,4.5,0,7);x.fill();x.fillStyle="#1d2433";x.beginPath();x.arc(-6,-2,hr<.35||hu?3:2.2,0,7);x.arc(6,-2,hr<.35||hu?3:2.2,0,7);x.fill();
