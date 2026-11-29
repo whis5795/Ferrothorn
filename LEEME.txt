@@ -1,0 +1,16 @@
+FERROTHOR - paquete de aplicación (PWA)
+
+Contenido: index.html (el juego), ferrothor.webmanifest, ferrothor-sw.js (modo sin conexión) e iconos del tierno.
+
+Cómo usarlo
+1. Sube TODOS los archivos juntos a la misma carpeta de un hosting con HTTPS
+   (GitHub Pages, Netlify, Cloudflare Pages...). Abrir index.html desde el almacenamiento
+   del móvil NO permite instalarlo: las apps web solo se instalan desde HTTPS.
+2. Abre la dirección en el móvil.
+   - Android (Chrome): botón "Instalar app" del menú del juego, o menú ⋮ > Instalar aplicación.
+   - iPhone (Safari): Compartir > Añadir a pantalla de inicio.
+3. Se abrirá a pantalla completa con el icono del tierno. Tras la primera carga funciona sin
+   conexión (el modo online sigue necesitando internet).
+
+Tras actualizar los archivos, sube la versión nueva y cambia V="ferrothor-v4" en ferrothor-sw.js
+para que los móviles descarguen los cambios.
