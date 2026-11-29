@@ -134,7 +134,7 @@ button,select,input{font:inherit}
  <div class="logo" style="font-size:clamp(28px,11vh,60px)">HORDA</div>
  <div class="tag">Cooperativo hasta 6 · oleadas infinitas · defiende a tus 10 tiernos</div>
  <div class="pn" id="hp0"><button class="big" id="hsolo">Jugar solo</button><div class="two"><button class="big alt" id="hmk">Crear sala</button><button class="big alt" id="hjn0">Unirse</button></div><details class="cfgd" id="hsd"><summary id="hss">💾 Partidas guardadas</summary><div id="hsv" class="hsl"></div></details><div class="lbl" id="hbest"></div><button class="big alt" id="hbk">Volver</button></div>
- <div class="pn" id="hp1" hidden><div class="lbl">Código de la sala</div><div id="hcode">····</div><div id="hrm"></div><div class="lbl" id="hst1"></div><button class="big" id="hgo" hidden>Empezar</button><button class="big alt" id="hcx">Cancelar</button></div>
+ <div class="pn" id="hp1" hidden><div class="lbl">Código de la sala</div><div id="hcode">····</div><div id="hrm"></div><div class="lbl" id="hst1"></div><details class="cfgd" id="hld" hidden><summary id="hlds">💾 Cargar partida guardada</summary><div id="hlv" class="hsl"></div></details><button class="big" id="hgo" hidden>Empezar</button><button class="big alt" id="hcx">Cancelar</button></div>
  <div class="pn" id="hp2" hidden><div class="lbl">Código de la sala</div><input id="hcd" maxlength="4" placeholder="····" autocomplete="off"><button class="big" id="hjn">Conectar</button><div class="lbl" id="hst2"></div><button class="big alt" id="hbk2">Volver</button></div>
 </div></div>
 <div id="toast"></div>
@@ -783,7 +783,7 @@ function startWave(){Hd.w++;Hd.ph="wave";Hd.wt=0;Hd.rd.clear();Hd.myRd=0;flow();
  const na=Math.min(8,3+(w/3|0)),a0=Math.random()*6.283,ds=new Set,NM=["Este","Sureste","Sur","Suroeste","Oeste","Noroeste","Norte","Noreste"];Hd.sa=[];
  for(let j=0;j<na;j++){const a=a0+j*6.283/na+(Math.random()-.5)*.4;Hd.sa.push(a);ds.add(NM[Math.round(((a%6.283+6.283)%6.283)/.7854)%8])}
  tst("¡Oleada "+w+"! Atacan desde: "+[...ds].join(", "))}
-function endWave(){let r=0;for(const i of TN){r+=Math.ceil(10*GH[i]/100);GH[i]=Math.min(100,GH[i]+30);dirty.add(i)}Hd.mt+=r;Hd.ph="build";Hd.bt=35;Hd.rd.clear();Hd.myRd=0;SV.hb=Math.max(SV.hb||0,Hd.w);save();tst("Oleada "+Hd.w+" superada: +"+r+" materiales");if(Hd.slot&&Hd.np==1)hsWrite(Hd.slot)}
+function endWave(){let r=0;for(const i of TN){r+=Math.ceil(10*GH[i]/100);GH[i]=Math.min(100,GH[i]+30);dirty.add(i)}Hd.mt+=r;Hd.ph="build";Hd.bt=35;Hd.rd.clear();Hd.myRd=0;SV.hb=Math.max(SV.hb||0,Hd.w);save();tst("Oleada "+Hd.w+" superada: +"+r+" materiales");if(Hd.slot)hsWrite(Hd.slot)}
 function tryGo(){if(Hd.ph=="prep"&&Hd.inv>0)return;if((Hd.ph=="prep"||Hd.ph=="build")&&Hd.rd.size>=Hd.np)startWave()}
 function chkOver(){if(Hd.over||Hd.w<1||TN.size)return;Hd.over=1;SV.hb=Math.max(SV.hb||0,Hd.w);save();const m={t:"hov",w:Hd.w,k:Hd.k};for(const c of hg)try{c.open&&c.send(m)}catch(e){}gameOver(m)}
 function gameOver(m){Hd.over=1;$("et").innerHTML="Los tiernos han caído<br><small style=\"font-size:.45em\">Llegaste a la oleada "+m.w+" · enemigos derrotados: "+m.k+"</small><div class=\"rw\">Mejor marca: oleada "+Math.max(SV.hb||0,m.w)+"</div>";$("end").style.display="flex"}
@@ -835,14 +835,14 @@ function rosterOut(){hnames=[nmy(),...hg.map(c=>c.nm||"Jugador")];mySR=0;renderR
 $("hdb").onclick=()=>{$("hdl").hidden=false;hshow("hp0");$("hbest").textContent=SV.hb?"Mejor marca: oleada "+SV.hb:""};
 $("hbk").onclick=()=>{$("hdl").hidden=true};$("hcx").onclick=()=>location.reload();$("hjn0").onclick=()=>hshow("hp2");$("hbk2").onclick=()=>hshow("hp0");
 $("hsolo").onclick=()=>{hg=[];begin(1,0,[nmy()])};
-$("hmk").onclick=()=>{hshow("hp1");$("hgo").hidden=false;hnames=[nmy()];mySR=0;renderRoom();hst("Comparte el código: pueden entrar hasta 5 jugadores más.");
+$("hmk").onclick=()=>{hshow("hp1");$("hgo").hidden=false;$("hld").hidden=false;hpend=0;hlPaint();hnames=[nmy()];mySR=0;renderRoom();hst("Comparte el código: pueden entrar hasta 5 jugadores más.");
  const mk=()=>{const code=Array.from({length:4},()=>"ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[rn(32)]).join("");let up=0;const P=hpeer=new Peer("ferrothor-h"+code),rc=d=>setTimeout(()=>{try{if(!P.destroyed&&P.disconnected)P.reconnect()}catch(e){}},d);P.on("open",()=>{up=1;$("hcode").textContent=code});
   P.on("disconnected",()=>{if(up)rc(500)});
   P.on("error",e=>{if(e.type=="unavailable-id"){if(up)rc(2000);else mk()}else{hst("Error de conexión: "+e.type);if(up&&e.type!="peer-unavailable")rc(2000)}});
   hpeer.on("connection",c=>{if(hstarted||hg.length>=5){c.close();return}hg.push(c);c.on("data",m=>hmsg(m,c));c.on("open",rosterOut);
    c.on("close",()=>{const i=hg.indexOf(c);if(i<0)return;hg.splice(i,1);if(!hstarted)rosterOut();else if(Hd){delete Hd.pl[c.sl];Hd.rd.delete(c.sl);Hd.np=Math.max(1,Hd.np-1);toast("Un jugador se desconectó");tryGo()}})})};mk()};
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&hpeer&&hpeer.disconnected&&!hpeer.destroyed)try{hpeer.reconnect()}catch(e){}});
-$("hgo").onclick=()=>{if(hstarted)return;hstarted=1;const names=[nmy(),...hg.map(c=>c.nm||"Jugador")];hg.forEach((c,i)=>{c.sl=i+1;try{c.send({t:"hgo",sl:i+1,n:names})}catch(e){}});begin(1,0,names)};
+$("hgo").onclick=()=>{if(hstarted)return;hstarted=1;const names=[nmy(),...hg.map(c=>c.nm||"Jugador")];hg.forEach((c,i)=>{c.sl=i+1;try{c.send({t:"hgo",sl:i+1,n:names})}catch(e){}});begin(1,0,names);if(hpend){const q=hsRead(hpend);if(q&&Array.isArray(q.c))hsApply(q,hpend)}};
 $("hjn").onclick=()=>{const code=$("hcd").value.trim().toUpperCase();if(code.length<4)return hst("Escribe el código de 4 letras");hst("Conectando…");const gp=new Peer();
  gp.on("open",()=>{const c=gp.connect("ferrothor-h"+code,{reliable:true});hcn=c;c.on("data",m=>hmsg(m,c));c.on("open",()=>{c.send({t:"hhi",n:nmy()});hst("Conectado. Esperando al anfitrión…")});
   c.on("close",()=>{if(phase=="horde"){if(Hd&&!Hd.over)toast("El anfitrión se desconectó")}else hst("Sala llena o cerrada")})});
@@ -863,10 +863,11 @@ $("enb").onclick=()=>{const p=$("enp");p.hidden=!p.hidden;if(Hd)Hd.esig=""};$("e
 const HK=n=>"ferrothor_h"+n;let dq=0;
 function hsRead(n){try{const t=localStorage.getItem(HK(n));return t?JSON.parse(t):null}catch(e){return null}}
 function hsWrite(n){if(!Hd)return 0;const c=[];for(let i=0;i<NC;i++)if(G[i])c.push(i,G[i],GL[i],Math.round(GH[i]*10)/10,TS[i]||0);
- try{localStorage.setItem(HK(n),JSON.stringify({v:1,d:Date.now(),w:Hd.w,mt:Hd.mt,inv:Hd.inv,k:Hd.k,gt:Math.round(Hd.gt),cx:Math.round(Hd.cx),cy:Math.round(Hd.cy),z:Hd.z,c}));return 1}catch(e){return 0}}
-function hsSave(n){if(!Hd||!Hd.host||Hd.np>1)return toast("Solo se puede guardar en partidas en solitario");if(Hd.over)return;if(Hd.ph=="wave")return toast("Guarda entre oleadas");
+ try{localStorage.setItem(HK(n),JSON.stringify({v:1,d:Date.now(),np:Hd.np,w:Hd.w,mt:Hd.mt,inv:Hd.inv,k:Hd.k,gt:Math.round(Hd.gt),cx:Math.round(Hd.cx),cy:Math.round(Hd.cy),z:Hd.z,c}));return 1}catch(e){return 0}}
+function hsSave(n){if(!Hd||!Hd.host)return toast("Solo el anfitrión puede guardar");if(Hd.over)return;if(Hd.ph=="wave")return toast("Guarda entre oleadas");
  if(Hd.w>0&&!TN.size)return;if(hsWrite(n)){Hd.slot=n;$("hsm").hidden=true;toast("Guardado en la ranura "+n+" (se actualiza solo al acabar cada oleada)")}else toast("No se pudo guardar: almacenamiento lleno")}
-function hsLoad(n){const s=hsRead(n);if(!s||!Array.isArray(s.c))return toast("Ranura vacía");hg=[];begin(1,0,[nmy()]);
+function hsLoad(n){const s=hsRead(n);if(!s||!Array.isArray(s.c))return toast("Ranura vacía");hg=[];begin(1,0,[nmy()]);hsApply(s,n)}
+function hsApply(s,n){
  for(let j=0;j+4<s.c.length;j+=5){const i=s.c[j],c=s.c[j+1];if(Number.isInteger(i)&&i>=0&&i<NC&&c>=1&&c<KC.length&&!G[i])setC(i,c,Math.max(1,Math.min(3,s.c[j+2]|0)),+s.c[j+3]||1,s.c[j+4]?String(s.c[j+4]):"")}
  Hd.w=Math.max(0,s.w|0);Hd.mt=Math.max(0,s.mt|0);Hd.inv=Math.max(0,Math.min(10,s.inv|0));Hd.k=s.k|0;Hd.gt=+s.gt||0;Hd.slot=n;
  if(Hd.w>0){Hd.ph="build";Hd.bt=60}if(Number.isFinite(s.cx)&&Number.isFinite(s.cy)){Hd.cx=s.cx;Hd.cy=s.cy}if(s.z>0)Hd.z=Math.max(.09,Math.min(1.8,s.z));
@@ -876,6 +877,9 @@ function hsRows(mode){let h="";for(let n=1;n<=3;n++){const s=hsRead(n);let d="";
  if(mode=="menu"){if(s)h+=`<button class="big" data-ld="${n}">Cargar</button>`}else h+=`<button class="big" data-sv="${n}">${s?"Sobrescribir":"Guardar"}</button>`;
  if(s)h+=`<button class="big alt" data-dl="${n}">${dq==n?"¿Seguro?":"🗑"}</button>`;h+="</div>"}return h}
 function hsPaint(){$("hsv").innerHTML=hsRows("menu");$("hsl").innerHTML=hsRows("game");$("hss").textContent="💾 Partidas guardadas ("+[1,2,3].filter(i=>hsRead(i)).length+"/3)"}
+let hpend=0;
+function hlPaint(){let h="";for(let n=1;n<=3;n++){const q=hsRead(n);h+=`<div class="svr"><div class="svi"><b>Ranura ${n}</b><small>${q?"Oleada "+(q.w|0)+" · 🧱 "+(q.mt|0)+(q.np>1?" · "+q.np+" jugadores":""):"Vacía"}</small></div>`+(q?`<button class="big${hpend==n?"":" alt"}" data-pk="${n}">${hpend==n?"✔ Elegida":"Elegir"}</button>`:"")+"</div>"}$("hlv").innerHTML=h;$("hlds").textContent=hpend?"💾 Se cargará la ranura "+hpend:"💾 Cargar partida guardada"}
+$("hlv").onclick=e=>{const b=e.target.closest("button");if(!b||!b.dataset.pk)return;const n=+b.dataset.pk;hpend=hpend==n?0:n;hlPaint()};
 function hsClick(e){const b=e.target.closest("button");if(!b)return;const d=b.dataset;
  if(d.ld)return hsLoad(+d.ld);if(d.sv){dq=0;hsSave(+d.sv);return hsPaint()}
  if(d.dl){const n=+d.dl;if(dq==n){try{localStorage.removeItem(HK(n))}catch(x){}if(Hd&&Hd.slot==n)Hd.slot=0;dq=0;toast("Ranura "+n+" borrada")}else dq=n;hsPaint()}}
@@ -883,7 +887,7 @@ $("hsv").onclick=$("hsl").onclick=hsClick;$("hsx").onclick=()=>{$("hsm").hidden=
 $("svb").onclick=()=>{dq=0;hsPaint();$("hsm").hidden=false};$("hdb").addEventListener("click",()=>{dq=0;hsPaint()});hsPaint();
 
 /* ---------- inicio y entrada ---------- */
-function begin(host,sl,names){hstarted=1;initG(host,sl,names);phase="horde";$("hdl").hidden=true;$("lob").style.display="none";$("sr").hidden=false;$("enb").hidden=false;$("svb").hidden=!(host&&names.length==1);$("mgo").hidden=true;mm.style.display="block";Hd.bk="";bar();rs();
+function begin(host,sl,names){hstarted=1;initG(host,sl,names);phase="horde";$("hdl").hidden=true;$("lob").style.display="none";$("sr").hidden=false;$("enb").hidden=false;$("svb").hidden=!host;$("mgo").hidden=true;mm.style.display="block";Hd.bk="";bar();rs();
  toast("Coloca tus 10 tiernos, construye y pulsa ¡Listo!")}
 const tile=c=>{const k=Hd.z*dpr(),gx=Math.floor(((c.x-cv.width/2)/k+Hd.cx)/T),gy=Math.floor(((c.y-cv.height/2)/k+Hd.cy)/T);return gx<0||gy<0||gx>=N||gy>=N?-1:gy*N+gx};
 const isP=t=>t=="e"||!!(K[t]&&K[t].dr);
