@@ -518,14 +518,17 @@ function on(m,c){switch(m.t){
  case"hi":if(hst){c.nick=String(m.n||"").slice(0,12);if(cfg.m)roomOut()}break;
  case"seat":if(hst&&!started&&cfg.m&&c.seat>=0){const to=+m.to;if(Number.isInteger(to)&&to>=0&&to<NS()&&!seats[to]){moveSeat(c.seat,to);roomOut()}}break;
  case"room":if(!hst){rmv={n:m.n,y:m.y,h:m.h,m:m.m};enterRoom();renderRoom()}break;
- case"kick":toast("El anfitrión te ha expulsado de la sala");setTimeout(()=>location.reload(),1200);break;
+ case"hl":hostGone();break;
+ case"kick":leaving=1;toast("El anfitrión te ha expulsado de la sala");setTimeout(()=>location.reload(),1200);break;
  case"go":if(phase=="build")begin();break;
  case"s":if(!auth)applySnap(m.s);break;
  case"fx":fx.push({...m.f,t:0});break;
  case"rd":firing=1;rdn++;ui();break;
  case"end":firing=0;applySnap(m.s);if(m.rs)toast("Ronda sin avances: todo vuelve a su sitio");turn=m.nt;auth=0;if(m.w!=null)return over(m.w);if(m.rb){toBuild();break}ui();break;
  case"over":over(m.w);if(hst)send(m,c);break}}
-function setup(c){conns=[c];c.on("data",m=>on(m,c));c.on("close",()=>{if(phase!="over"&&phase!="lobby")toast("El anfitrión se desconectó")})}
+let leaving=0;function hostGone(){if(leaving)return;leaving=1;toast("El anfitrión salió de la sala");setTimeout(()=>location.reload(),1200)}
+function setup(c,mm){let op=0;conns=[c];c.on("open",()=>{op=1});c.on("data",m=>on(m,c));c.on("close",()=>{if(leaving||!op)return;if(mm&&phase=="lobby")return;hostGone()})}
+addEventListener("pagehide",()=>{if(hst&&!leaving)for(const g of gs)try{g.open&&g.send({t:"hl"})}catch(e){}});
 const st=t=>$("st1").textContent=$("st2").textContent=t;
 const show=id=>["p0","p1","p2"].forEach(i=>$(i).hidden=i!=id);
 $("fs2").onclick=fs;$("jn0").onclick=()=>show("p2");$("bk").onclick=()=>show("p0");
@@ -566,7 +569,7 @@ $("mk").onclick=()=>{me=0;slot=0;hst=1;cfg=readCfg();myN=cfg.n;seats.fill(null);
  peer.on("connection",c=>{if(started||gs.length>=(cfg.m?NS()-1:1)){c.close();return}hostConn(c)})};mkp()};
 /* emparejamiento aleatorio: salas públicas ferrothor-mm-1..6 */
 const tryJoin=i=>new Promise(res=>{const p=new Peer();let d=0;const f=ok=>{if(d)return;d=1;if(!ok)try{p.destroy()}catch(e){}res(ok)};
- p.on("open",()=>{const c=p.connect("ferrothor-mm-"+i,{reliable:true});hst=0;setup(c);c.on("open",()=>setTimeout(()=>f(phase!="lobby"),2500));c.on("close",()=>f(false));c.on("error",()=>f(false))});
+ p.on("open",()=>{const c=p.connect("ferrothor-mm-"+i,{reliable:true});hst=0;setup(c,1);c.on("open",()=>setTimeout(()=>f(phase!="lobby"),2500));c.on("close",()=>f(false));c.on("error",()=>f(false))});
  p.on("error",()=>f(false));setTimeout(()=>f(false),7000)});
 const tryHost=()=>new Promise(res=>{let i=1,p;conns=[];gs.length=0;seats[2]=null;const next=()=>{if(i>6)return res(false);p=new Peer("ferrothor-mm-"+i);
  p.on("open",()=>{peer=p;hst=1;me=0;slot=0;p.on("connection",c=>{if(started||gs.length>=1){c.close();return}hostConn(c)});const t0=Date.now(),lim=4000+rn(5000),iv=setInterval(()=>{if(started){clearInterval(iv);res(true)}else if(Date.now()-t0>lim){clearInterval(iv);try{p.destroy()}catch(e){}res(false)}},250)});
@@ -686,7 +689,7 @@ const KS="wsmaclnhbopfrijtvgq",CD={},KC=[""];KS.split("").forEach((c,i)=>{CD[c]=
 const SOL=new Uint8Array(256);"wsmaclhboijtvgq".split("").forEach(c=>SOL[CD[c]]=1);
 const K={w:{n:"Madera",c:1,hp:60,e:"🪵",a:["#e8b878","#b97d3e"]},s:{n:"Piedra",c:2,hp:170,e:"🪨",a:["#b4bccb","#7e8799"]},m:{n:"Metal",c:4,hp:420,e:"🛡️",a:["#8493a6","#4a5565"]},a:{n:"Flechas",c:8,hp:90,e:"🏹",rg:380,cd:.35,dm:7},c:{n:"Cañón",c:18,hp:140,e:"💥",rg:520,cd:1.7,dm:42},l:{n:"Láser",c:26,hp:110,e:"⚡",rg:330,cd:.1,dm:6.5},n:{n:"Mina",c:5,hp:1,e:"🧨",dm:130},h:{n:"Tierno",c:0,hp:100},b:{n:"Barricada",c:3,hp:120,e:"🚧",th:22,a:["#d9b36b","#7a5a2a"]},o:{n:"Obsidiana",c:9,hp:900,e:"🌑",a:["#5b4a85","#1e1630"]},p:{n:"Pinchos",c:4,hp:90,e:"📍",fl:1,fc:"#6b7280",dm:22},r:{n:"Barro",c:3,hp:70,e:"🟫",fl:1,fc:"#6b4a2b"},f:{n:"Brasas",c:6,hp:80,e:"🌋",fl:1,fc:"#4a1f14"},i:{n:"Hielo",c:14,hp:130,e:"❄️",rg:340,cd:.55,dm:5},j:{n:"Llamas",c:16,hp:150,e:"🔥",rg:200,cd:.12,dm:2.8},t:{n:"Tesla",c:24,hp:120,e:"🌩️",rg:300,cd:1,dm:26},v:{n:"Sniper",c:30,hp:100,e:"🎯",rg:820,cd:2.6,dm:150},g:{n:"Veneno",c:20,hp:130,e:"☣️",rg:460,cd:2.3,dm:9},q:{n:"Reparar",c:22,hp:160,e:"🔧",rg:170,cd:1,dm:0}};
 const ISTUR=new Uint8Array(256),FLR=new Uint8Array(256),ECOL=["#ffb703","#7fe8ff","#7dff3a","#5ad17a"];"aclijtvgq".split("").forEach(c=>ISTUR[CD[c]]=1);"prf".split("").forEach(c=>FLR[CD[c]]=1);"wsmbopr f".replace(" ","").split("").forEach(c=>{if(K[c])K[c].dr=1});
-const mh=(c,l)=>K[KC[c]].hp*(1+.6*(l-1)),rf=(c,l)=>Math.floor(K[KC[c]].c*(1+l*(l-1)/2)*.5);
+const mh=(c,l)=>K[KC[c]].hp*(1+.6*(l-1)),rf=(c,l)=>Math.floor(K[KC[c]].c*(1+l*(l-1)/2));
 const ET={z:{n:"Loquito",hp:24,sp:44,dm:6,wd:5,r:13,col:"#d64550"},r:{n:"Rápido",hp:14,sp:96,dm:4,wd:3,r:10,col:"#f28f3b"},h:{n:"Rompedor",hp:55,sp:40,dm:7,wd:48,r:14,col:"#6b7a90"},f:{n:"Volador",hp:24,sp:72,dm:6,wd:0,r:12,col:"#35c9ee",fly:1},d:{n:"Cavador",hp:70,sp:58,dm:9,wd:6,r:14,col:"#9a6b3f",dig:1},b:{n:"Bruto",hp:170,sp:30,dm:16,wd:12,r:21,col:"#7a46b0"},B:{n:"Jefe",hp:1400,sp:26,dm:40,wd:70,r:34,col:"#2a1630"}};
 const EK=["z","r","h","f","d","b","B"],UL=[["z",1,10],["r",3,4],["h",4,3],["f",5,3],["d",7,2],["b",8,2]],BK=["B"];
 Object.keys(ET).forEach(k=>{ET[k].fam=k=="B"?"b":k;ET[k].boss=k=="B"?1:0});
@@ -863,7 +866,7 @@ function startWave(){Hd.w++;setTimeout(unl,2600,Hd.w);Hd.ph="wave";Hd.wt=0;Hd.rd
  const na=Math.min(8,3+(w/3|0)),a0=Math.random()*6.283,ds=new Set,NM=["Este","Sureste","Sur","Suroeste","Oeste","Noroeste","Norte","Noreste"];Hd.sa=[];
  for(let j=0;j<na;j++){const a=a0+j*6.283/na+(Math.random()-.5)*.4;Hd.sa.push(a);ds.add(NM[Math.round(((a%6.283+6.283)%6.283)/.7854)%8])}
  tst("¡Oleada "+w+"! Atacan desde: "+[...ds].join(", "))}
-function endWave(){let r=0;for(const i of TN){r+=Math.ceil(10*GH[i]/100);GH[i]=Math.min(100,GH[i]+30);dirty.add(i)}Hd.mt+=r;Hd.ph="build";Hd.bt=90;Hd.rd.clear();Hd.myRd=0;SV.hb=Math.max(SV.hb||0,Hd.w);save();tst("Oleada "+Hd.w+" superada: +"+r+" materiales");if(Hd.slot)hsWrite(Hd.slot)}
+function endWave(){let r=0;for(const i of TN){r+=Math.ceil(10*GH[i]/100);GH[i]=Math.min(100,GH[i]+30);dirty.add(i)}Hd.mt+=r;Hd.ph="build";Hd.bt=90;Hd.rd.clear();Hd.myRd=0;SV.hb=Math.max(SV.hb||0,Hd.w);save();tst("Oleada "+Hd.w+" superada: +$"+r);if(Hd.slot)hsWrite(Hd.slot)}
 function tryGo(){if(Hd.ph=="prep"&&Hd.inv>0)return;if((Hd.ph=="prep"||Hd.ph=="build")&&Hd.rd.size>=Hd.np)startWave()}
 function chkOver(){if(Hd.over||Hd.w<1||TN.size)return;Hd.over=1;SV.hb=Math.max(SV.hb||0,Hd.w);save();const m={t:"hov",w:Hd.w,k:Hd.k};for(const c of hg)try{c.open&&c.send(m)}catch(e){}gameOver(m)}
 function gameOver(m){Hd.over=1;$("et").innerHTML="Los tiernos han caído<br><small style=\"font-size:.45em\">Llegaste a la oleada "+m.w+" · enemigos derrotados: "+m.k+"</small><div class=\"rw\">Mejor marca: oleada "+Math.max(SV.hb||0,m.w)+"</div>";$("end").style.display="flex"}
@@ -908,6 +911,7 @@ function hmsg(m,c){if(!m||typeof m!="object")return;switch(m.t){
  case"hd":if(Hd&&!Hd.host)for(const[i,cc,l,hp,sk,fr]of m.u){setC(i,cc,l,hp,sk||"");if(fr>=0&&cc==8)slide(i,fr)}break;
  case"hs":if(Hd&&!Hd.host)applyS(m);break;
  case"ht":toast(m.m);break;
+ case"hl":if(!hgone){hgone=1;toast("El anfitrión salió de la sala");setTimeout(()=>location.reload(),1200)}break;
  case"hov":if(Hd&&!Hd.host)gameOver(m);break}}
 const hst=t=>$("hst1").textContent=$("hst2").textContent=t,hshow=id=>["hp0","hp1","hp2"].forEach(p=>$(p).hidden=p!=id);
 function renderRoom(){const L=[];for(let i=0;i<6;i++){const n=hnames[i];L.push(`<div class="slot${n==null?" free":""}${i==mySR?" me":""}"><i class="dot" style="background:${CS[i]}"></i><span>${n==null?"Libre":esc(n)}</span>${i==0?"<em>👑</em>":""}</div>`)}$("hrm").innerHTML=L.join("");hsumPaint()}
@@ -921,11 +925,12 @@ $("hmk").onclick=()=>{hshow("hp1");$("hgo").hidden=false;$("hld").hidden=false;h
   P.on("error",e=>{if(e.type=="unavailable-id"){if(up)rc(2000);else mk()}else{hst("Error de conexión: "+e.type);if(up&&e.type!="peer-unavailable")rc(2000)}});
   hpeer.on("connection",c=>{if(hstarted||hg.length>=5){c.close();return}hg.push(c);c.on("data",m=>hmsg(m,c));c.on("open",rosterOut);
    c.on("close",()=>{const i=hg.indexOf(c);if(i<0)return;hg.splice(i,1);if(!hstarted)rosterOut();else if(Hd){delete Hd.pl[c.sl];Hd.rd.delete(c.sl);Hd.np=Math.max(1,Hd.np-1);toast("Un jugador se desconectó");tryGo()}})})};mk()};
+let hgone=0;addEventListener("pagehide",()=>{if(hpeer&&!hgone)for(const c of hg)try{c.open&&c.send({t:"hl"})}catch(e){}});
 document.addEventListener("visibilitychange",()=>{if(!document.hidden&&hpeer&&hpeer.disconnected&&!hpeer.destroyed)try{hpeer.reconnect()}catch(e){}});
 $("hgo").onclick=()=>{if(hstarted)return;hstarted=1;const sv0=hlSum(),names=[nmy(),...hg.map(c=>c.nm||"Jugador")];hg.forEach((c,i)=>{c.sl=i+1;try{c.send({t:"hgo",sl:i+1,n:names,sv:sv0})}catch(e){}});begin(1,0,names);if(hpend){const q=hsRead(hpend);if(q&&Array.isArray(q.c))hsApply(q,hpend)}};
 $("hjn").onclick=()=>{const code=$("hcd").value.trim().toUpperCase();if(code.length<4)return hst("Escribe el código de 4 letras");hst("Conectando…");const gp=new Peer();
  gp.on("open",()=>{const c=gp.connect("ferrothor-h"+code,{reliable:true});hcn=c;c.on("data",m=>hmsg(m,c));c.on("open",()=>{c.send({t:"hhi",n:nmy()});hst("Conectado. Esperando al anfitrión…")});
-  c.on("close",()=>{if(phase=="horde"){if(Hd&&!Hd.over)toast("El anfitrión se desconectó")}else hst("Sala llena o cerrada")})});
+  let op=0;c.on("open",()=>{op=1});c.on("close",()=>{if(hgone)return;if(op){hgone=1;toast("El anfitrión salió de la sala");setTimeout(()=>location.reload(),1200)}else hst("Sala llena o cerrada")})});
  gp.on("error",e=>hst(e.type=="peer-unavailable"?"No existe esa sala de Horda. Revisa el código y que el anfitrión tenga la app abierta.":"Error de conexión: "+e.type))};
 
 /* ---------- panel de enemigos ---------- */
@@ -953,15 +958,15 @@ function hsApply(s,n){
  if(Hd.w>0){Hd.ph="build";Hd.bt=90}if(Number.isFinite(s.cx)&&Number.isFinite(s.cy)){Hd.cx=s.cx;Hd.cy=s.cy}if(s.z>0)Hd.z=Math.max(.09,Math.min(1.8,s.z));
  flow();Hd.fl=0;Hd.bk="";bar();toast("Ranura "+n+" cargada")}
 function hsRows(mode){let h="";for(let n=1;n<=3;n++){const s=hsRead(n);let d="";if(s)try{d=new Date(s.d).toLocaleDateString()}catch(e){}
- h+=`<div class="svr"><div class="svi"><b>Ranura ${n}</b><small>${s?"Oleada "+(s.w|0)+" · 🧱 "+(s.mt|0)+" · "+d:"Vacía"}</small></div>`;
+ h+=`<div class="svr"><div class="svi"><b>Ranura ${n}</b><small>${s?"Oleada "+(s.w|0)+" · $"+(s.mt|0)+" · "+d:"Vacía"}</small></div>`;
  if(mode=="menu"){if(s)h+=`<button class="big" data-ld="${n}">Cargar</button>`}else h+=`<button class="big" data-sv="${n}">${s?"Sobrescribir":"Guardar"}</button>`;
  if(s)h+=`<button class="big alt" data-dl="${n}">${dq==n?"¿Seguro?":"🗑"}</button>`;h+="</div>"}return h}
 function hsPaint(){$("hsv").innerHTML=hsRows("menu");$("hsl").innerHTML=hsRows("game");$("hss").textContent="💾 Partidas guardadas ("+[1,2,3].filter(i=>hsRead(i)).length+"/3)"}
 let hpend=0,hpre=0,hsum=null;
 function hlSum(){if(!hpend)return null;const q=hsRead(hpend);return q&&Array.isArray(q.c)?{n:hpend,w:q.w|0,mt:q.mt|0,np:q.np|0}:null}
 function hsumPaint(){const el=$("hsvb"),n=hnames.filter(v=>v!=null).length,q=hsum;el.hidden=false;
- el.innerHTML="👥 "+n+"/6 jugadores<br>"+(q?"💾 Se cargará: Ranura "+q.n+" · Oleada "+q.w+" · 🧱 "+q.mt+(q.np>1?"<small>Guardada con "+q.np+" jugadores · ahora hay "+n+" en la sala</small>":""):"🆕 Partida nueva")}
-function hlPaint(){let h="";for(let n=1;n<=3;n++){const q=hsRead(n);h+=`<div class="svr"><div class="svi"><b>Ranura ${n}</b><small>${q?"Oleada "+(q.w|0)+" · 🧱 "+(q.mt|0)+(q.np>1?" · "+q.np+" jugadores":""):"Vacía"}</small></div>`+(q?`<button class="big${hpend==n?"":" alt"}" data-pk="${n}">${hpend==n?"✔ Elegida":"Elegir"}</button>`:"")+"</div>"}$("hlv").innerHTML=h;$("hlds").textContent=hpend?"💾 Se cargará la ranura "+hpend:"💾 Cargar partida guardada"}
+ el.innerHTML="👥 "+n+"/6 jugadores<br>"+(q?"💾 Se cargará: Ranura "+q.n+" · Oleada "+q.w+" · $"+q.mt+(q.np>1?"<small>Guardada con "+q.np+" jugadores · ahora hay "+n+" en la sala</small>":""):"🆕 Partida nueva")}
+function hlPaint(){let h="";for(let n=1;n<=3;n++){const q=hsRead(n);h+=`<div class="svr"><div class="svi"><b>Ranura ${n}</b><small>${q?"Oleada "+(q.w|0)+" · $"+(q.mt|0)+(q.np>1?" · "+q.np+" jugadores":""):"Vacía"}</small></div>`+(q?`<button class="big${hpend==n?"":" alt"}" data-pk="${n}">${hpend==n?"✔ Elegida":"Elegir"}</button>`:"")+"</div>"}$("hlv").innerHTML=h;$("hlds").textContent=hpend?"💾 Se cargará la ranura "+hpend:"💾 Cargar partida guardada"}
 $("hlv").onclick=e=>{const b=e.target.closest("button");if(!b||!b.dataset.pk)return;const n=+b.dataset.pk;hpend=hpend==n?0:n;hlPaint();rosterOut()};
 function hsClick(e){const b=e.target.closest("button");if(!b)return;const d=b.dataset;
  if(d.ld)return hsLoad(+d.ld);if(d.sv){dq=0;hsSave(+d.sv);return hsPaint()}
@@ -1011,10 +1016,10 @@ mm.onpointerdown=e=>{e.stopPropagation();mm.setPointerCapture(e.pointerId);mm._d
 function bar(){if(Hd.sel!=null&&!G[Hd.sel])Hd.sel=null;const s=Hd.sel,key=[Hd.tool,s,s!=null?GL[s]+"."+Math.ceil(GH[s]/10):0,Hd.mt,Hd.inv,Hd.ph,Hd.myRd,getRd(),Hd.np,Hd.w,Hd.cat].join("|");if(key===Hd.bk)return;Hd.bk=key;let h="";const af=c=>Hd.mt<c?" style='opacity:.45'":"";
  if(s!=null){const c=G[s],k=K[KC[c]],l=GL[s],mx=mh(c,l),hp=GH[s];h+=`<span style="min-width:96px;text-align:left"><b>${k.n}</b>${c==8?"":" · nv "+l}<br><small>${Math.ceil(hp)}/${Math.ceil(mx)} vida${k.d?" · "+k.d:""}</small></span>`;
   if(c==8)h+=(Hd.w==0?`<button data-hd="x" class="it"><span class="ico">↩</span><b>Quitar</b></button>`:"")+(Hd.ph=="wave"?"<span style='font-size:12px;max-width:170px'>Protégelo: si caen todos, se acaba</span>":"");
-  else{const uc=k.c*l,rc=Math.max(1,Math.ceil((1-hp/mx)*k.c*l*.6));h+=l<3?`<button data-hd="up" class="it"${af(uc)}><span class="ico">⭐</span><b>Mejorar</b><i>${uc}</i></button>`:`<button class="it" disabled><span class="ico">⭐</span><b>Nivel máx</b></button>`;
-   if(hp<mx-.5)h+=`<button data-hd="rp" class="it"${af(rc)}><span class="ico">🔧</span><b>Reparar</b><i>${rc}</i></button>`;h+=`<button data-hd="sl" class="it"><span class="ico">💰</span><b>Vender</b><i>+${rf(c,l)}</i></button>`}
+  else{const uc=k.c*l,rc=Math.max(1,Math.ceil((1-hp/mx)*k.c*l*.6));h+=l<3?`<button data-hd="up" class="it"${af(uc)}><span class="ico">⭐</span><b>Mejorar</b><i>$${uc}</i></button>`:`<button class="it" disabled><span class="ico">⭐</span><b>Nivel máx</b></button>`;
+   if(hp<mx-.5)h+=`<button data-hd="rp" class="it"${af(rc)}><span class="ico">🔧</span><b>Reparar</b><i>$${rc}</i></button>`;h+=`<button data-hd="sl" class="it"><span class="ico">💰</span><b>Vender</b><i>+$${rf(c,l)}</i></button>`}
   if(!(c==8&&Hd.ph=="wave"))h+="<span style='font-size:12px;max-width:120px;line-height:1.05;color:#ffd166'>✥ Toca un hueco para moverlo</span>";h+=`<button data-hd="cl" class="it"><span class="ico">✕</span><b>Cerrar</b></button>`}
- else{const tb=([t,e,n])=>{const k=K[t];return `<button data-hd="t:${t}" class="it${Hd.tool==t?" on":""}"${k&&k.c&&Hd.mt<k.c?" style='opacity:.5'":""}><span class="ico">${t=="h"?ic("h",26):k?k.e:e}</span><b>${k?k.n:n}</b>${t=="h"?`<i>${Hd.inv}</i>`:k&&k.c?`<i>${k.c}</i>`:""}</button>`};
+ else{const tb=([t,e,n])=>{const k=K[t];return `<button data-hd="t:${t}" class="it${Hd.tool==t?" on":""}"${k&&k.c&&Hd.mt<k.c?" style='opacity:.5'":""}><span class="ico">${t=="h"?ic("h",26):k?k.e:e}</span><b>${k?k.n:n}</b>${t=="h"?`<i>${Hd.inv}</i>`:k&&k.c?`<i>$${k.c}</i>`:""}</button>`};
    for(const q of TB0)h+=tb(q);h+="<span class='sep'></span>";for(const[id,em,nm]of CATS)if(HC[id].some(t=>!K[t].u||Hd.w>=K[t].u))h+=`<button data-hd="c:${id}" class="it${Hd.cat==id?" on":""}"><span class="ico">${em}</span><b>${nm}</b></button>`;h+="<span class='sep'></span>";let lk=0;for(const t of HC[Hd.cat||"b"]){const q=K[t];if(q&&q.u&&Hd.w<q.u){if(!lk){lk=1;h+='<button class="it" disabled style="opacity:.5"><span class="ico">🔒</span><b>Oleada '+q.u+'</b></button>'}continue}h+=tb([t])}}
  const rn_=getRd(),lb=Hd.ph=="prep"?(Hd.inv>0?"🐷 "+Hd.inv:Hd.myRd?"Esperando…":"¡Listo!"):Hd.ph=="build"?(Hd.myRd?"Esperando…":"Oleada "+(Hd.w+1)+" ▶"):"⚔ "+Hd.w;
  h+=`<span class="sep"></span><button data-hd="go" class="go">${lb}${Hd.np>1&&Hd.ph!="wave"?`<small>${rn_}/${Hd.np}</small>`:""}</button>`;
@@ -1128,7 +1133,7 @@ function hdDraw(){const now=performance.now(),dt=Math.min(.1,(now-Hd.lt)/1000);H
  if(Hd.hv>=0&&Hd.tool=="hand"&&Hd.sel!=null&&G[Hd.sel]&&!pin&&!G[Hd.hv]&&Hd.hv!=Hd.sel){const gx=Hd.hv%N,gy=Hd.hv/N|0;x.fillStyle="#3ddc6a55";x.fillRect(gx*T,gy*T,T,T);x.strokeStyle="#1fa84a";x.lineWidth=3;x.strokeRect(gx*T+1,gy*T+1,T-2,T-2)}
   if(now-mmT>250){mmT=now;if(SV.mm!==0)mmDraw()}
  if(!$("enp").hidden&&now-(Hd.ept||0)>350){Hd.ept=now;enPaint()}let al=0;for(const i of TN)al++;const tx=Hd.ph=="prep"?"Prepara tu base":Hd.ph=="build"?"Oleada "+(Hd.w+1)+" en "+Math.max(0,Math.ceil(Hd.bt))+"s":"Oleada "+Hd.w+" · "+Hd.ne+" enemigos";if($("tl").textContent!=tx)$("tl").textContent=tx;
- const tr=ic("h",16)+" "+al+(Hd.ph=="prep"?" (+"+Hd.inv+")":"")+" · 🧱 "+Hd.mt;if(Hd.tr!=tr){Hd.tr=tr;$("tr").innerHTML=tr}bar()}
+ const tr=ic("h",16)+" "+al+(Hd.ph=="prep"?" (+"+Hd.inv+")":"")+" · $"+Hd.mt;if(Hd.tr!=tr){Hd.tr=tr;$("tr").innerHTML=tr}bar()}
 
 })();
 </script>
