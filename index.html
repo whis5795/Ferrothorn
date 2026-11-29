@@ -58,6 +58,9 @@ button,select,input{font:inherit}
 
 #bot{height:clamp(60px,19vh,84px);background:linear-gradient(#24365e,#16213a);border-top:2px solid #ffffff1a;gap:6px}
 #bot button.it{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:58px;height:92%;max-height:68px;padding:2px 6px;background:#2c3b5c;color:#fff;border-radius:14px;box-shadow:0 3px 0 #111a2e;transition:transform .12s}
+#bot button{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+#hdtip{position:fixed;z-index:20;display:none;max-width:min(270px,86vw);background:#1b2a49;color:#fff;border:2px solid #ffd166;border-radius:12px;padding:8px 11px;font:700 13px/1.25 "Baloo 2",sans-serif;pointer-events:none;box-shadow:0 4px 14px #0009}
+#hdtip b{display:block;color:#ffd166;font-size:15px;margin-bottom:2px}#hdtip small{display:block;margin-top:4px;opacity:.85;font-size:11.5px;font-weight:600}
 #bot button.it .ico{background:#fff;border-radius:10px;width:36px;height:30px;display:flex;align-items:center;justify-content:center}
 #bot button.it b{font:800 10px "Baloo 2",sans-serif;line-height:1}
 #bot button.it.on{background:#ffd166;color:#1b2a49;outline:none;transform:translateY(-3px);box-shadow:0 5px 0 #b98a1d}
@@ -704,7 +707,7 @@ for(const[k,n,f,hp,sp,dm,wd,r,col,ex]of BS){ET[k]={n,hp,sp,dm,wd,r,col,fam:f,bos
 const DX=[1,-1,0,0,1,1,-1,-1],DY=[0,0,1,-1,1,-1,1,-1],LN=[1,1,1,1,1.41,1.41,1.41,1.41];
 const TL=[["hand","✋","Mover"],["w"],["a"],["c"],["l"],["n"],["h"],["e","🗑️","Borrar"]];
 const MMC=[0,[185,125,62],[126,135,153],[74,85,101],[70,80,125],[70,80,125],[70,80,125],[20,20,20],[255,95,150]];MMC.push([200,160,90],[75,59,102],[140,145,155],[220,100,30],[107,74,43],[127,232,255],[255,120,30],[255,230,60],[240,240,200],[160,230,60],[90,209,122]);
-const TB0=[["hand","✋","Mover"],["e","🗑️","Borrar"],["h"]],CATS=[["b","🧱","Bloques"],["t","🪤","Trampas"],["a","⚔️","Armas"]],HC={b:["w","b"],t:["p","r","f","n"],a:["a","c","l","i","j","t","v","g","q"]};
+const TB0=[["hand","✋","Mover"],["mej","⭐","Mejorar"],["e","🗑️","Borrar"],["h"]],CATS=[["b","🧱","Bloques"],["t","🪤","Trampas"],["a","⚔️","Armas"]],HC={b:["w","b"],t:["p","r","f","n"],a:["a","c","l","i","j","t","v","g","q"]};
 
 /* ---------- ARSENAL II: 70 armas + bloques y trampas nuevos (se desbloquean por oleada) ---------- */
 const MNR=new Uint8Array(256),KRG=new Uint8Array(256),REG=new Set,NEWK=[],h2=c=>[1,3,5].map(i=>parseInt(c.substr(i,2),16)),
@@ -890,6 +893,7 @@ function act(sl,q){if(Hd.over)return;const fail=m=>sl?sendTo(sl,{t:"ht",m}):toas
  else if(o=="mv"){const j=q.j;if(!Number.isInteger(i)||!Number.isInteger(j)||i<0||j<0||i>=NC||j>=NC||i==j||!G[i]||G[j])return;const t=G[i];
    if(t==8&&Hd.ph=="wave")return fail("No puedes mover tiernos durante la oleada");if(SOL[t]&&occ(j))return fail("Hay enemigos en esa casilla");
    const l=GL[i],hp=GH[i],sk=TS[i]||"";setC(j,t,l,hp,sk);setC(i,0,0,0);if(t==8){slide(j,i);TF[j]=i}}
+  else if(o=="ms"){const L=[...TUR].filter(j=>KC[G[j]]=="GM");if(!L.length)return fail("No tienes minas");let m=0;for(const j of L)if(TC[j]>m)m=TC[j];for(const j of L)TC[j]=m;fail("⛏️ "+L.length+(L.length>1?" minas sincronizadas":" mina")+" · extraen a la vez")}
   else if(o=="u"){const t=G[i];if(!Number.isInteger(i)||!t||t==8||GL[i]>=(K[KC[t]].tr?K[KC[t]].tr.length:3))return;const k=K[KC[t]],cost=k.tr?k.tr[GL[i]].c:k.c*GL[i];if(Hd.mt<cost)return fail("Materiales insuficientes");Hd.mt-=cost;const l=GL[i]+1;setC(i,t,l,GH[i]+mh(t,l)-mh(t,l-1))}
  else if(o=="r"){const t=G[i];if(!Number.isInteger(i)||!t||t==8)return;const mx=mh(t,GL[i]);if(GH[i]>=mx-.5)return;const cost=Math.max(1,Math.ceil((1-GH[i]/mx)*vl(t,GL[i])*.6));if(Hd.mt<cost)return fail("Materiales insuficientes");Hd.mt-=cost;setC(i,t,GL[i],mx)}}
 const req=q=>Hd.host?act(0,q):hcn&&hcn.open&&hcn.send({t:"hq",q});
@@ -983,7 +987,7 @@ function begin(host,sl,names){hstarted=1;initG(host,sl,names);phase="horde";$("h
 const tile=c=>{const k=Hd.z*dpr(),gx=Math.floor(((c.x-cv.width/2)/k+Hd.cx)/T),gy=Math.floor(((c.y-cv.height/2)/k+Hd.cy)/T);return gx<0||gy<0||gx>=N||gy>=N?-1:gy*N+gx};
 const isP=t=>t=="e"||!!(K[t]&&K[t].dr);
 function zoomH(c,f){const k=Hd.z*dpr(),wx=(c.x-cv.width/2)/k+Hd.cx,wy=(c.y-cv.height/2)/k+Hd.cy;Hd.z=Math.max(.09,Math.min(1.8,Hd.z*f));const k2=Hd.z*dpr();Hd.cx=wx-(c.x-cv.width/2)/k2;Hd.cy=wy-(c.y-cv.height/2)/k2}
-function tapAt(i){const t=Hd.tool;if(t=="hand"){const s=Hd.sel;if(s!=null&&G[s]&&!G[i]&&i!=s){req({o:"mv",i:s,j:i});Hd.sel=null}else Hd.sel=G[i]&&i!=s?i:null;Hd.bk="";bar();return}
+function tapAt(i){const t=Hd.tool;if(t=="mej"){const c=G[i];if(!c)return;if(c==8)return toast("Los tiernos no se mejoran");const k=K[KC[c]];if(GL[i]>=(k.tr?k.tr.length:3))return toast("Ya está al nivel máximo");req({o:"u",i});return}if(t=="hand"){const s=Hd.sel;if(s!=null&&G[s]&&!G[i]&&i!=s){req({o:"mv",i:s,j:i});Hd.sel=null}else Hd.sel=G[i]&&i!=s?i:null;Hd.bk="";bar();return}
  if(t=="e")return req({o:"e",cs:[i]});if(t=="h")return G[i]?toast("Casilla ocupada"):req({o:"h",i,sk:SV.te||""});
  if(G[i])return toast("Casilla ocupada");req({o:"p",k:t,cs:[i]})}
 function hdDown(e){cv.setPointerCapture(e.pointerId);const c=cp(e);PT.set(e.pointerId,c);
@@ -1016,23 +1020,56 @@ $("mmb").onclick=()=>{SV.mm=SV.mm===0?1:0;save();mm.style.display=SV.mm===0?"non
 mm.onpointerdown=e=>{e.stopPropagation();mm.setPointerCapture(e.pointerId);mm._d=1;mmGo(e)};mm.onpointermove=e=>{if(mm._d)mmGo(e)};mm.onpointerup=mm.onpointercancel=()=>{mm._d=0};
 
 /* ---------- barra inferior ---------- */
-function bar(){if(Hd.sel!=null&&!G[Hd.sel])Hd.sel=null;const s=Hd.sel,key=[Hd.tool,s,s!=null?GL[s]+"."+Math.ceil(GH[s]/10):0,Hd.mt,Hd.inv,Hd.ph,Hd.myRd,getRd(),Hd.np,Hd.w,Hd.cat].join("|");if(key===Hd.bk)return;Hd.bk=key;let h="";const af=c=>Hd.mt<c?" style='opacity:.45'":"";
+const gmN=()=>{let n=0;for(const i of TUR)if(KC[G[i]]=="GM")n++;return n};
+function bar(){if(Hd.sel!=null&&!G[Hd.sel])Hd.sel=null;const s=Hd.sel,key=[Hd.tool,s,s!=null?GL[s]+"."+Math.ceil(GH[s]/10):0,Hd.mt,Hd.inv,Hd.ph,Hd.myRd,getRd(),Hd.np,Hd.w,Hd.cat,gmN()].join("|");if(key===Hd.bk)return;Hd.bk=key;let h="";const af=c=>Hd.mt<c?" style='opacity:.45'":"";
  if(s!=null){const c=G[s],k=K[KC[c]],l=GL[s],mx=mh(c,l),hp=GH[s];h+=`<span style="min-width:96px;text-align:left"><b>${k.tr?k.tr[Math.min(l,k.tr.length)-1].n:k.n}</b>${c==8?"":" · nv "+l}<br><small>${Math.ceil(hp)}/${Math.ceil(mx)} vida${k.d?" · "+k.d:""}</small></span>`;
   if(c==8)h+=(Hd.w==0?`<button data-hd="x" class="it"><span class="ico">↩</span><b>Quitar</b></button>`:"")+(Hd.ph=="wave"?"<span style='font-size:12px;max-width:170px'>Protégelo: si caen todos, se acaba</span>":"");
   else{const uc=k.tr?k.tr[Math.min(l,k.tr.length-1)].c:k.c*l,rc=Math.max(1,Math.ceil((1-hp/mx)*vl(c,l)*.6)),ml=k.tr?k.tr.length:3,nx=k.tr&&l<ml?k.tr[l]:null;h+=l<ml?`<button data-hd="up" class="it"${af(uc)}><span class="ico">${nx?nx.e:"⭐"}</span><b>${nx?"→ "+nx.n:"Mejorar"}</b><i>$${uc}</i></button>`:`<button class="it" disabled><span class="ico">⭐</span><b>Nivel máx</b></button>`;
    if(hp<mx-.5)h+=`<button data-hd="rp" class="it"${af(rc)}><span class="ico">🔧</span><b>Reparar</b><i>$${rc}</i></button>`;h+=`<button data-hd="sl" class="it"><span class="ico">💰</span><b>Vender</b><i>+$${rf(c,l)}</i></button>`}
   if(!(c==8&&Hd.ph=="wave"))h+="<span style='font-size:12px;max-width:120px;line-height:1.05;color:#ffd166'>✥ Toca un hueco para moverlo</span>";h+=`<button data-hd="cl" class="it"><span class="ico">✕</span><b>Cerrar</b></button>`}
  else{const tb=([t,e,n])=>{const k=K[t];return `<button data-hd="t:${t}" class="it${Hd.tool==t?" on":""}"${k&&k.c&&Hd.mt<k.c?" style='opacity:.5'":""}><span class="ico">${t=="h"?ic("h",26):k?k.e:e}</span><b>${k?k.n:n}</b>${t=="h"?`<i>${Hd.inv}</i>`:k&&k.c?`<i>$${k.c}</i>`:""}</button>`};
-   for(const q of TB0)h+=tb(q);h+="<span class='sep'></span>";for(const[id,em,nm]of CATS)if(HC[id].some(t=>!K[t].u||Hd.w>=K[t].u))h+=`<button data-hd="c:${id}" class="it${Hd.cat==id?" on":""}"><span class="ico">${em}</span><b>${nm}</b></button>`;h+="<span class='sep'></span>";let lk=0;for(const t of HC[Hd.cat||"b"]){const q=K[t];if(q&&q.u&&Hd.w<q.u){if(!lk){lk=1;h+='<button class="it" disabled style="opacity:.5"><span class="ico">🔒</span><b>Oleada '+q.u+'</b></button>'}continue}h+=tb([t])}}
+   for(const q of TB0)h+=tb(q);if(gmN())h+=`<button data-hd="ms" class="it"><span class="ico">⛏️</span><b>Sincronizar</b><i>${gmN()}</i></button>`;h+="<span class='sep'></span>";for(const[id,em,nm]of CATS)if(HC[id].some(t=>!K[t].u||Hd.w>=K[t].u))h+=`<button data-hd="c:${id}" class="it${Hd.cat==id?" on":""}"><span class="ico">${em}</span><b>${nm}</b></button>`;h+="<span class='sep'></span>";let lk=0;for(const t of HC[Hd.cat||"b"]){const q=K[t];if(q&&q.u&&Hd.w<q.u){if(!lk){lk=1;h+='<button class="it" disabled style="opacity:.5"><span class="ico">🔒</span><b>Oleada '+q.u+'</b></button>'}continue}h+=tb([t])}}
  const rn_=getRd(),lb=Hd.ph=="prep"?(Hd.inv>0?"🐷 "+Hd.inv:Hd.myRd?"Esperando…":"¡Listo!"):Hd.ph=="build"?(Hd.myRd?"Esperando…":"Oleada "+(Hd.w+1)+" ▶"):"⚔ "+Hd.w;
  h+=`<span class="sep"></span><button data-hd="go" class="go">${lb}${Hd.np>1&&Hd.ph!="wave"?`<small>${rn_}/${Hd.np}</small>`:""}</button>`;
  const sc0=bot.scrollLeft;bot.innerHTML=h;bot.scrollLeft=sc0}
 function barAct(a){const s=Hd.sel;
- if(a.startsWith("t:")){Hd.tool=a.slice(2);Hd.sel=null}else if(a.startsWith("c:"))Hd.cat=a.slice(2);else if(a=="cl")Hd.sel=null;else if(a=="up")req({o:"u",i:s});else if(a=="rp")req({o:"r",i:s});
+ if(a.startsWith("t:")){Hd.tool=a.slice(2);Hd.sel=null}else if(a.startsWith("c:"))Hd.cat=a.slice(2);else if(a=="cl")Hd.sel=null;else if(a=="ms")req({o:"ms"});else if(a=="up")req({o:"u",i:s});else if(a=="rp")req({o:"r",i:s});
  else if(a=="sl"){req({o:"e",cs:[s]});Hd.sel=null}else if(a=="x"){req({o:"x",i:s});Hd.sel=null}
  else if(a=="go"){if(Hd.ph=="prep"&&Hd.inv>0)return toast("Coloca tus "+Hd.inv+" tiernos restantes");if(Hd.ph=="wave")return;Hd.myRd^=1;req({o:"rd",v:Hd.myRd})}
  Hd.bk="";bar()}
 bot.addEventListener("click",e=>{if(phase!="horde"||!Hd)return;const b=e.target.closest("button"),a=b&&b.dataset.hd;if(a)barAct(a)});
+
+/* ---------- descripción de cada material al mantenerlo pulsado (modo Horda) ---------- */
+(()=>{
+const DS={w:"Muro básico y barato: los enemigos lo rompen para avanzar. Se mejora: madera → piedra → metal → obsidiana.",s:"Muro resistente. Aguanta más golpes que la madera.",m:"Muro muy resistente para frenar oleadas fuertes.",o:"Muro casi indestructible.",b:"Barricada con pinchos: hiere a los enemigos que la atacan.",
+a:"Torreta de disparo rápido y daño bajo contra un objetivo.",c:"Cañón: explosión en área contra enemigos terrestres. No alcanza a voladores ni a los que están muy cerca.",l:"Láser: disparo muy rápido y continuo contra un objetivo.",i:"Hielo: su disparo daña y ralentiza a los enemigos en una zona pequeña.",j:"Lanzallamas: cono de fuego corto que daña y quema a todo lo que alcance.",t:"Tesla: descarga que salta entre varios enemigos y los aturde un instante.",v:"Sniper: alcance enorme y gran daño; apunta al enemigo con más vida.",g:"Veneno: proyectiles que envenenan a los enemigos.",q:"Repara poco a poco los bloques y tiernos que tenga cerca.",
+n:"Mina: explota cuando un enemigo la pisa y daña en área.",p:"Pinchos de suelo: dañan a los enemigos terrestres que pasan por encima.",r:"Barro: ralentiza a los enemigos terrestres que lo pisan.",f:"Brasas: queman a los enemigos terrestres que las pisan.",h:"Tu tierno: hay que protegerlo. Si caen todos, se acaba la partida."};
+for(const id in DS)if(K[id])K[id].ds=DS[id];
+const SP={hand:["✋","Mover","Arrastra para mover la cámara. Toca un hueco para seleccionarlo y ver sus opciones (mejorar, reparar, vender o moverlo)."],mej:["⭐","Mejorar","Toca cualquier bloque, arma o trampa para subirlo de nivel al instante (cuesta materiales). No lo mueve: para eso usa ✋ Mover."],e:["🗑️","Borrar","Toca o arrastra sobre bloques, armas o trampas para quitarlos del mapa."]},
+CD_={b:"Muros y bloques para frenar a la horda.",t:"Trampas de suelo y minas: dañan o frenan a quien las pisa.",a:"Torretas básicas para defender.",n1:"Armas de disparo: un objetivo, varios o en línea.",n2:"Armas de área: explosiones, ondas y cadenas de rayos.",n3:"Armas de zona: conos, auras y control de enemigos.",n4:"Soporte: reparar, acelerar torretas y generar oro."};
+const tip=document.createElement("div");tip.id="hdtip";document.body.appendChild(tip);
+let tm=0,sx=0,sy=0,sup=0,vis=0;
+const esc=s=>String(s).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+function info(a){
+ if(a.startsWith("c:")){const q=CATS.find(c=>c[0]==a.slice(2));return q?{t:q[1]+" "+q[2],d:CD_[q[0]]||"",s:""}:null}
+ if(a=="ms")return{t:"⛏️ Sincronizar minas",d:"Hace que todas tus minas extraigan a la vez: alinea sus relojes con el de la que más tarda, sin perder ni ganar oro.",s:""};
+ if(!a.startsWith("t:"))return null;const id=a.slice(2);
+ if(SP[id])return{t:SP[id][0]+" "+SP[id][1],d:SP[id][2],s:""};
+ const k=K[id];if(!k)return null;const st=[];
+ st.push(k.c?"Coste $"+k.c:"Gratis");if(k.hp&&k.hp>1)st.push("Vida "+k.hp);
+ if(k.rg&&k.dm&&!k.mn&&k.ty!="h"){st.push("Daño "+(+k.dm.toFixed(1)));st.push("Alcance "+(k.rg/T).toFixed(1)+" casillas");if(k.cd)st.push(k.cd<.2?"Disparo continuo":"Recarga "+(+k.cd.toFixed(2))+" s")}
+ else if(k.mn&&k.dm)st.push("Daño "+k.dm);
+ if(k.tr)st.push("Mejorable hasta "+k.tr[k.tr.length-1].n);else if(k.ty&&k.nw)st.push("Mejorable (3 niveles)");
+ return{t:(id=="h"?"🐷":k.e||"")+" "+(k.tr?k.tr[0].n:k.n),d:k.ds||k.d||"",s:st.join(" · ")}}
+function hide(){clearTimeout(tm);if(vis){tip.style.display="none";vis=0}}
+function show(b,a){const f=info(a);if(!f)return;tip.innerHTML="<b>"+esc(f.t)+"</b>"+esc(f.d)+(f.s?"<small>"+esc(f.s)+"</small>":"");tip.style.display="block";vis=sup=1;
+ const r=b.getBoundingClientRect(),w=tip.offsetWidth;tip.style.left=Math.max(6,Math.min(innerWidth-w-6,r.left+r.width/2-w/2))+"px";tip.style.bottom=(innerHeight-bot.getBoundingClientRect().top+8)+"px";tip.style.top="auto"}
+bot.addEventListener("pointerdown",e=>{hide();sup=0;if(phase!="horde"||!Hd)return;const b=e.target.closest("button.it"),a=b&&b.dataset.hd;if(!a||!(a.startsWith("t:")||a.startsWith("c:")||a=="ms"))return;sx=e.clientX;sy=e.clientY;tm=setTimeout(()=>show(b,a),350)});
+bot.addEventListener("pointermove",e=>{if(Math.hypot(e.clientX-sx,e.clientY-sy)>12)hide()});
+addEventListener("pointerup",hide);addEventListener("pointercancel",hide);
+bot.addEventListener("contextmenu",e=>e.preventDefault());
+bot.addEventListener("click",e=>{if(sup){sup=0;e.stopImmediatePropagation();e.preventDefault()}},true);
+})();
 
 /* ---------- dibujo ---------- */
 function rrect(px,py,w,h,r){x.beginPath();x.roundRect?x.roundRect(px,py,w,h,r):x.rect(px,py,w,h)}
@@ -1131,7 +1168,7 @@ function hdDraw(){const now=performance.now(),dt=Math.min(.1,(now-Hd.lt)/1000);H
   else{x.fillStyle=f.k=="t"?"#ff7a8a":"#b97d3e";for(let j=0;j<8;j++){x.beginPath();x.arc(f.x+Math.cos(j*.785)*30*q,f.y+Math.sin(j*.785)*30*q,6*(1-q)+1,0,7);x.fill()}}}x.globalAlpha=1;
  if(Hd.sel!=null&&G[Hd.sel]){const i=Hd.sel,gx=i%N,gy=i/N|0,kk=K[KC[G[i]]];x.strokeStyle="#ffd166";x.lineWidth=4;x.strokeRect(gx*T,gy*T,T,T);if(kk.rg){x.setLineDash([10,8]);x.strokeStyle="#ffd16699";x.beginPath();x.arc((gx+.5)*T,(gy+.5)*T,kk.rg*(1+.1*(GL[i]-1)),0,7);x.stroke();x.setLineDash([])}}
  if(tap&&tap.cs.length){x.fillStyle=Hd.tool=="e"?"#ff3b5c66":"#3ddc6a66";for(const q of tap.cs)x.fillRect((q%N)*T,(q/N|0)*T,T,T)}
- const hv=Hd.hv;if(hv>=0&&Hd.tool!="hand"&&!pin){const gx=hv%N,gy=hv/N|0,tl=Hd.tool,kk=K[tl],ok=tl=="e"?G[hv]&&G[hv]!=8:!G[hv]&&(tl=="h"?Hd.inv>0:Hd.mt>=kk.c);x.fillStyle=ok?"#3ddc6a55":"#ff3b5c55";x.fillRect(gx*T,gy*T,T,T);x.strokeStyle=ok?"#1fa84a":"#d62839";x.lineWidth=3;x.strokeRect(gx*T+1,gy*T+1,T-2,T-2);
+ const hv=Hd.hv;if(hv>=0&&Hd.tool!="hand"&&!pin){const gx=hv%N,gy=hv/N|0,tl=Hd.tool,kk=K[tl],ok=tl=="mej"?(()=>{const c=G[hv];if(!c||c==8)return 0;const q=K[KC[c]],l=GL[hv];return l<(q.tr?q.tr.length:3)&&Hd.mt>=(q.tr?q.tr[l].c:q.c*l)})():tl=="e"?G[hv]&&G[hv]!=8:!G[hv]&&(tl=="h"?Hd.inv>0:Hd.mt>=kk.c);x.fillStyle=ok?"#3ddc6a55":"#ff3b5c55";x.fillRect(gx*T,gy*T,T,T);x.strokeStyle=ok?"#1fa84a":"#d62839";x.lineWidth=3;x.strokeRect(gx*T+1,gy*T+1,T-2,T-2);
   if(kk&&kk.rg){x.setLineDash([10,8]);x.strokeStyle="#ffffffaa";x.beginPath();x.arc((gx+.5)*T,(gy+.5)*T,kk.rg,0,7);x.stroke();x.setLineDash([])}}
  if(Hd.hv>=0&&Hd.tool=="hand"&&Hd.sel!=null&&G[Hd.sel]&&!pin&&!G[Hd.hv]&&Hd.hv!=Hd.sel){const gx=Hd.hv%N,gy=Hd.hv/N|0;x.fillStyle="#3ddc6a55";x.fillRect(gx*T,gy*T,T,T);x.strokeStyle="#1fa84a";x.lineWidth=3;x.strokeRect(gx*T+1,gy*T+1,T-2,T-2)}
   if(now-mmT>250){mmT=now;if(SV.mm!==0)mmDraw()}
